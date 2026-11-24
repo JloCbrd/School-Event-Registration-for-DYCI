@@ -1,0 +1,26 @@
+<div class="toasts" aria-live="polite">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <div class="toast" [attr.data-kind]="toast.kind">
+      @switch (toast.kind) {
+        @case ('success') {
+          <app-icon name="check-circle" />
+        }
+        @case ('error') {
+          <app-icon name="alert" />
+        }
+        @default {
+          <app-icon name="info" />
+        }
+      }
+      <span class="toast__message">{{ toast.message }}</span>
+      <button
+        type="button"
+        class="btn-icon"
+        aria-label="Dismiss message"
+        (click)="toastService.dismiss(toast.id)"
+      >
+        <app-icon name="x" [size]="16" />
+      </button>
+    </div>
+  }
+</div>

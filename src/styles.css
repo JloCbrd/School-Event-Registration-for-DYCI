@@ -1,0 +1,14 @@
+/* Local fonts (bundled from node_modules, so the app also works offline). */
+@import '@fontsource/fraunces/latin-600.css';
+@import '@fontsource/fraunces/latin-700.css';
+@import '@fontsource/dm-sans/latin-400.css';
+@import '@fontsource/dm-sans/latin-500.css';
+@import '@fontsource/dm-sans/latin-700.css';
+
+/* App-wide styles, split by purpose. Component-specific styles live next to each component. */
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/buttons.css';
+@import './styles/forms.css';
+@import './styles/layout.css';
+@import './styles/print.css';

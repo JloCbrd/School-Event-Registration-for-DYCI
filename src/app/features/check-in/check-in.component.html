@@ -1,0 +1,175 @@
+<div class="page">
+  <app-page-header
+    title="Check-in"
+    subtitle="Scan the QR code on a ticket, or type the pass code, to mark a participant as present."
+  />
+
+  @if (loading()) {
+    <app-loading-skeleton [count]="2" />
+  } @else if (error(); as message) {
+    <app-error-state [message]="message" (retry)="load()" />
+  } @else {
+    <div class="layout">
+      <div class="desk">
+        <form class="panel scan" (ngSubmit)="checkIn()" #scanForm="ngForm">
+          <label class="scan__label" for="pass-code">Pass code</label>
+          <div class="scan__row">
+            <div class="search scan__input">
+              <app-icon name="scan" [size]="20" />
+              <input
+                id="pass-code"
+                #codeInput
+                class="input"
+                type="text"
+                name="code"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                placeholder="CP-0001"
+                [(ngModel)]="code"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary" [disabled]="busy() || !code().trim()">
+              {{ busy() ? 'Checking…' : 'Check in' }}
+            </button>
+            @if (!scannerOpen()) {
+              <button type="button" class="btn btn-outline" (click)="scannerOpen.set(true)">
+                <app-icon name="camera" [size]="18" />
+                Scan QR
+              </button>
+            }
+          </div>
+          <div class="scan__foot">
+            <p class="muted scan__hint">You can type just the number, like 42 for CP-0042.</p>
+            <button
+              type="button"
+              class="scan__sound"
+              [attr.aria-pressed]="soundOn()"
+              (click)="toggleSound()"
+            >
+              <app-icon [name]="soundOn() ? 'volume' : 'volume-off'" [size]="16" />
+              {{ soundOn() ? 'Sound on' : 'Sound off' }}
+            </button>
+          </div>
+        </form>
+
+        @if (scannerOpen()) {
+          <section class="panel" aria-label="QR scanner">
+            <app-qr-scanner (scanned)="onScanned($event)" (closed)="closeScanner()" />
+          </section>
+        }
+
+        <div class="result" aria-live="polite" #resultBox>
+          @switch (outcome()) {
+            @case ('success') {
+              @if (match(); as m) {
+                <section class="result__card" data-kind="success">
+                  <app-icon name="check-circle" [size]="30" />
+                  <div class="result__body">
+                    <h2>{{ m.participant.fullName }} is checked in</h2>
+                    <p>{{ m.registration.groupName }}, {{ m.participant.yearLevel }}</p>
+                    <p class="muted">{{ eventTitle(m.registration.eventId) }}</p>
+                    <button type="button" class="btn btn-outline btn-sm" [disabled]="busy()" (click)="undo()">
+                      Undo check-in
+                    </button>
+                  </div>
+                </section>
+              }
+            }
+            @case ('already') {
+              @if (match(); as m) {
+                <section class="result__card" data-kind="info">
+                  <app-icon name="info" [size]="30" />
+                  <div class="result__body">
+                    <h2>{{ m.participant.fullName }} already checked in</h2>
+                    <p>
+                      Checked in at {{ m.participant.checkedInAt | date: 'h:mm a' }} on
+                      {{ m.participant.checkedInAt | date: 'MMM d' }}.
+                    </p>
+                    <p class="muted">{{ m.registration.groupName }}, {{ eventTitle(m.registration.eventId) }}</p>
+                    <button type="button" class="btn btn-outline btn-sm" [disabled]="busy()" (click)="undo()">
+                      Undo check-in
+                    </button>
+                  </div>
+                </section>
+              }
+            }
+            @case ('blocked') {
+              @if (match(); as m) {
+                <section class="result__card" data-kind="warning">
+                  <app-icon name="alert" [size]="30" />
+                  <div class="result__body">
+                    <h2>{{ m.participant.fullName }} cannot check in yet</h2>
+                    @if (m.registration.status === 'Pending') {
+                      <p>
+                        The registration for {{ m.registration.groupName }} is still pending. Confirm it first.
+                      </p>
+                      <a class="btn btn-outline btn-sm" routerLink="/registrations">Open registrations</a>
+                    } @else {
+                      <p>The registration for {{ m.registration.groupName }} was cancelled.</p>
+                    }
+                  </div>
+                </section>
+              }
+            }
+            @case ('not-found') {
+              <section class="result__card" data-kind="danger">
+                <app-icon name="alert" [size]="30" />
+                <div class="result__body">
+                  <h2>No pass found</h2>
+                  <p>Nothing matches “{{ searchedCode() }}”. Check the code and try again.</p>
+                </div>
+              </section>
+            }
+            @default {
+              <p class="muted result__idle">Results appear here after you check someone in.</p>
+            }
+          }
+        </div>
+      </div>
+
+      <div class="side">
+        <section class="panel" aria-labelledby="attendance-title">
+          <h2 id="attendance-title" class="panel-title">Attendance by event</h2>
+          @for (row of attendance(); track row.event.id) {
+            <div class="attendance">
+              <div class="attendance__head">
+                <p class="attendance__title">{{ row.event.title }}</p>
+                <p class="muted attendance__count">{{ row.present }} of {{ row.expected }}</p>
+              </div>
+              <div
+                class="attendance__track"
+                role="progressbar"
+                aria-label="Checked in"
+                aria-valuemin="0"
+                [attr.aria-valuemax]="row.expected"
+                [attr.aria-valuenow]="row.present"
+              >
+                <span class="attendance__fill" [style.width.%]="row.percent"></span>
+              </div>
+            </div>
+          } @empty {
+            <p class="muted side__empty">Confirmed registrations will appear here.</p>
+          }
+        </section>
+
+        <section class="panel" aria-labelledby="recent-title">
+          <h2 id="recent-title" class="panel-title">Recent check-ins</h2>
+          <ul class="recent">
+            @for (item of recentCheckIns(); track item.participant.passCode) {
+              <li>
+                <div>
+                  <p class="recent__name">{{ item.participant.fullName }}</p>
+                  <p class="muted recent__sub">{{ eventTitle(item.registration.eventId) }}</p>
+                </div>
+                <span class="muted recent__time">{{ item.participant.checkedInAt | date: 'MMM d, h:mm a' }}</span>
+              </li>
+            } @empty {
+              <li class="muted side__empty">No one has checked in yet.</li>
+            }
+          </ul>
+        </section>
+      </div>
+    </div>
+  }
+</div>

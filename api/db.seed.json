@@ -1,0 +1,1635 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "title": "Tech Talk: Building Web Apps with Angular",
+      "category": "Tech",
+      "date": "2026-12-04",
+      "time": "09:00",
+      "venue": "Computer Laboratory 2",
+      "capacity": 40,
+      "description": "A hands-on session on how Angular components, services, and forms work together in real projects."
+    },
+    {
+      "id": 2,
+      "title": "Career Readiness Seminar",
+      "category": "Academic",
+      "date": "2026-12-08",
+      "time": "13:00",
+      "venue": "AVR",
+      "capacity": 80,
+      "description": "Resume writing, interview tips, and Q&A with invited industry speakers for graduating students."
+    },
+    {
+      "id": 3,
+      "title": "Intramurals Opening Ceremony",
+      "category": "Sports",
+      "date": "2026-12-10",
+      "time": "08:00",
+      "venue": "Covered Court",
+      "capacity": 200,
+      "description": "Parade of teams, oath of sportsmanship, and the opening games of the school intramurals."
+    },
+    {
+      "id": 4,
+      "title": "UI/UX Design Workshop",
+      "category": "Tech",
+      "date": "2026-12-12",
+      "time": "13:00",
+      "venue": "Computer Laboratory 1",
+      "capacity": 20,
+      "description": "Sketch, prototype, and test a simple app screen in one afternoon. Limited seats."
+    },
+    {
+      "id": 5,
+      "title": "Christmas Cultural Night",
+      "category": "Arts",
+      "date": "2026-12-18",
+      "time": "17:00",
+      "venue": "Gymnasium",
+      "capacity": 150,
+      "description": "Dances, songs, and short plays from student organizations to close the semester."
+    },
+    {
+      "id": 6,
+      "title": "Hackathon: Solve for Bocaue",
+      "category": "Tech",
+      "date": "2027-01-15",
+      "time": "08:00",
+      "venue": "Library Hall",
+      "capacity": 24,
+      "description": "Teams of four build a working prototype that solves a real community problem in one day."
+    },
+    {
+      "id": 7,
+      "title": "Tree Planting Outreach",
+      "category": "Community",
+      "date": "2027-01-23",
+      "time": "07:00",
+      "venue": "Meet at the main gate",
+      "capacity": 50,
+      "description": "Join the community service drive. Seedlings, gloves, and snacks are provided."
+    },
+    {
+      "id": 8,
+      "title": "Research Congress",
+      "category": "Academic",
+      "date": "2027-02-12",
+      "time": "09:00",
+      "venue": "AVR",
+      "capacity": 120,
+      "description": "Students and faculty present completed research, with awards for the best papers."
+    },
+    {
+      "id": 9,
+      "title": "Battle of the Bands",
+      "category": "Arts",
+      "date": "2027-02-20",
+      "time": "15:00",
+      "venue": "Gymnasium",
+      "capacity": 150,
+      "description": "Student bands compete for the school trophy. Registration is for audience members."
+    },
+    {
+      "id": 10,
+      "title": "Foundation Week Fun Run",
+      "category": "Sports",
+      "date": "2026-11-14",
+      "time": "06:00",
+      "venue": "School grounds",
+      "capacity": 100,
+      "description": "A 3-kilometer fun run around the campus to open Foundation Week."
+    }
+  ],
+  "registrations": [
+    {
+      "id": 1,
+      "eventId": 10,
+      "groupName": "BSIT 2A",
+      "status": "Confirmed",
+      "createdAt": "2026-11-08T01:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0001",
+          "fullName": "Juan Mendoza",
+          "email": "juan.mendoza@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": "2026-11-14T05:20:00.000Z"
+        },
+        {
+          "passCode": "CP-0002",
+          "fullName": "Maria Salvador",
+          "email": "maria.salvador@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": "2026-11-14T06:23:00.000Z"
+        },
+        {
+          "passCode": "CP-0003",
+          "fullName": "Jose Soriano",
+          "email": "jose.soriano@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": "2026-11-14T05:26:00.000Z"
+        },
+        {
+          "passCode": "CP-0004",
+          "fullName": "Angel Francisco",
+          "email": "angel.francisco@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": "2026-11-14T06:29:00.000Z"
+        },
+        {
+          "passCode": "CP-0005",
+          "fullName": "Mark Corpuz",
+          "email": "mark.corpuz@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": "2026-11-14T05:32:00.000Z"
+        },
+        {
+          "passCode": "CP-0006",
+          "fullName": "Joy Dela Cruz",
+          "email": "joy.delacruz@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": "2026-11-14T06:35:00.000Z"
+        },
+        {
+          "passCode": "CP-0007",
+          "fullName": "Paolo Villanueva",
+          "email": "paolo.villanueva@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": "2026-11-14T05:38:00.000Z"
+        },
+        {
+          "passCode": "CP-0008",
+          "fullName": "Kristine Domingo",
+          "email": "kristine.domingo@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": "2026-11-14T06:41:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "eventId": 10,
+      "groupName": "BSED 3A",
+      "status": "Confirmed",
+      "createdAt": "2026-11-08T02:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0009",
+          "fullName": "Carlo Gonzales",
+          "email": "carlo.gonzales@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSED",
+          "checkedInAt": "2026-11-14T05:20:00.000Z"
+        },
+        {
+          "passCode": "CP-0010",
+          "fullName": "Bea Pineda",
+          "email": "bea.pineda@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSED",
+          "checkedInAt": "2026-11-14T06:23:00.000Z"
+        },
+        {
+          "passCode": "CP-0011",
+          "fullName": "Rafael Dizon",
+          "email": "rafael.dizon@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSED",
+          "checkedInAt": "2026-11-14T05:26:00.000Z"
+        },
+        {
+          "passCode": "CP-0012",
+          "fullName": "Camille Reyes",
+          "email": "camille.reyes@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSED",
+          "checkedInAt": "2026-11-14T06:29:00.000Z"
+        },
+        {
+          "passCode": "CP-0013",
+          "fullName": "Miguel Castillo",
+          "email": "miguel.castillo@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSED",
+          "checkedInAt": "2026-11-14T05:32:00.000Z"
+        },
+        {
+          "passCode": "CP-0014",
+          "fullName": "Andrea Tolentino",
+          "email": "andrea.tolentino@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSED",
+          "checkedInAt": "2026-11-14T06:35:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "eventId": 10,
+      "groupName": "Grade 11 HUMSS",
+      "status": "Confirmed",
+      "createdAt": "2026-11-08T03:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0015",
+          "fullName": "Daniel Torres",
+          "email": "daniel.torres@example.com",
+          "yearLevel": "Grade 11",
+          "course": "HUMSS",
+          "checkedInAt": "2026-11-14T05:20:00.000Z"
+        },
+        {
+          "passCode": "CP-0016",
+          "fullName": "Patricia Magno",
+          "email": "patricia.magno@example.com",
+          "yearLevel": "Grade 11",
+          "course": "HUMSS",
+          "checkedInAt": "2026-11-14T06:23:00.000Z"
+        },
+        {
+          "passCode": "CP-0017",
+          "fullName": "Gabriel Galang",
+          "email": "gabriel.galang@example.com",
+          "yearLevel": "Grade 11",
+          "course": "HUMSS",
+          "checkedInAt": "2026-11-14T05:26:00.000Z"
+        },
+        {
+          "passCode": "CP-0018",
+          "fullName": "Nicole Ramos",
+          "email": "nicole.ramos@example.com",
+          "yearLevel": "Grade 11",
+          "course": "HUMSS",
+          "checkedInAt": "2026-11-14T06:29:00.000Z"
+        },
+        {
+          "passCode": "CP-0019",
+          "fullName": "Joshua Navarro",
+          "email": "joshua.navarro@example.com",
+          "yearLevel": "Grade 11",
+          "course": "HUMSS",
+          "checkedInAt": "2026-11-14T05:32:00.000Z"
+        },
+        {
+          "passCode": "CP-0020",
+          "fullName": "Jasmine Rivera",
+          "email": "jasmine.rivera@example.com",
+          "yearLevel": "Grade 11",
+          "course": "HUMSS",
+          "checkedInAt": "2026-11-14T06:35:00.000Z"
+        },
+        {
+          "passCode": "CP-0021",
+          "fullName": "Christian De Guzman",
+          "email": "christian.deguzman@example.com",
+          "yearLevel": "Grade 11",
+          "course": "HUMSS",
+          "checkedInAt": "2026-11-14T05:38:00.000Z"
+        },
+        {
+          "passCode": "CP-0022",
+          "fullName": "Alyssa Lacson",
+          "email": "alyssa.lacson@example.com",
+          "yearLevel": "Grade 11",
+          "course": "HUMSS",
+          "checkedInAt": "2026-11-14T06:41:00.000Z"
+        },
+        {
+          "passCode": "CP-0023",
+          "fullName": "Ramon Evangelista",
+          "email": "ramon.evangelista@example.com",
+          "yearLevel": "Grade 11",
+          "course": "HUMSS",
+          "checkedInAt": "2026-11-14T05:44:00.000Z"
+        },
+        {
+          "passCode": "CP-0024",
+          "fullName": "Trisha Bautista",
+          "email": "trisha.bautista@example.com",
+          "yearLevel": "Grade 11",
+          "course": "HUMSS",
+          "checkedInAt": "2026-11-14T06:47:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "eventId": 10,
+      "groupName": "BSBA 1B",
+      "status": "Cancelled",
+      "createdAt": "2026-11-09T04:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0025",
+          "fullName": "Kevin Pascual",
+          "email": "kevin.pascual@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0026",
+          "fullName": "Danica Lopez",
+          "email": "danica.lopez@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "eventId": 1,
+      "groupName": "BSIT 3A",
+      "status": "Confirmed",
+      "createdAt": "2026-11-09T05:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0027",
+          "fullName": "Jericho Hernandez",
+          "email": "jericho.hernandez@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0028",
+          "fullName": "Mikaela Ocampo",
+          "email": "mikaela.ocampo@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0029",
+          "fullName": "Lance Santos",
+          "email": "lance.santos@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0030",
+          "fullName": "Sofia Aquino",
+          "email": "sofia.aquino@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0031",
+          "fullName": "Enzo Manalo",
+          "email": "enzo.manalo@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0032",
+          "fullName": "Hannah Morales",
+          "email": "hannah.morales@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "eventId": 1,
+      "groupName": "BSIT 3B",
+      "status": "Pending",
+      "createdAt": "2026-11-09T06:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0033",
+          "fullName": "Rico Agustin",
+          "email": "rico.agustin@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0034",
+          "fullName": "Lyka Mercado",
+          "email": "lyka.mercado@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0035",
+          "fullName": "Dennis Garcia",
+          "email": "dennis.garcia@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0036",
+          "fullName": "Ivy Flores",
+          "email": "ivy.flores@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0037",
+          "fullName": "Arvin Cruz",
+          "email": "arvin.cruz@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "eventId": 1,
+      "groupName": "BSCS 2A",
+      "status": "Confirmed",
+      "createdAt": "2026-11-10T07:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0038",
+          "fullName": "Jhoanna Valdez",
+          "email": "jhoanna.valdez@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSCS",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0039",
+          "fullName": "Neil Esguerra",
+          "email": "neil.esguerra@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSCS",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0040",
+          "fullName": "Clarisse Sison",
+          "email": "clarisse.sison@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSCS",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0041",
+          "fullName": "Juan Aquino",
+          "email": "juan.aquino@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSCS",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "eventId": 1,
+      "groupName": "IT Department Faculty",
+      "status": "Confirmed",
+      "createdAt": "2026-11-10T08:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0042",
+          "fullName": "Maria Manalo",
+          "email": "maria.manalo@example.com",
+          "yearLevel": "Faculty / Staff",
+          "course": "",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0043",
+          "fullName": "Jose Morales",
+          "email": "jose.morales@example.com",
+          "yearLevel": "Faculty / Staff",
+          "course": "",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0044",
+          "fullName": "Angel Agustin",
+          "email": "angel.agustin@example.com",
+          "yearLevel": "Faculty / Staff",
+          "course": "",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "eventId": 2,
+      "groupName": "Grade 12 STEM",
+      "status": "Confirmed",
+      "createdAt": "2026-11-10T09:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0045",
+          "fullName": "Mark Mercado",
+          "email": "mark.mercado@example.com",
+          "yearLevel": "Grade 12",
+          "course": "STEM",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0046",
+          "fullName": "Joy Garcia",
+          "email": "joy.garcia@example.com",
+          "yearLevel": "Grade 12",
+          "course": "STEM",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0047",
+          "fullName": "Paolo Flores",
+          "email": "paolo.flores@example.com",
+          "yearLevel": "Grade 12",
+          "course": "STEM",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0048",
+          "fullName": "Kristine Cruz",
+          "email": "kristine.cruz@example.com",
+          "yearLevel": "Grade 12",
+          "course": "STEM",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0049",
+          "fullName": "Carlo Valdez",
+          "email": "carlo.valdez@example.com",
+          "yearLevel": "Grade 12",
+          "course": "STEM",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0050",
+          "fullName": "Bea Esguerra",
+          "email": "bea.esguerra@example.com",
+          "yearLevel": "Grade 12",
+          "course": "STEM",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0051",
+          "fullName": "Rafael Sison",
+          "email": "rafael.sison@example.com",
+          "yearLevel": "Grade 12",
+          "course": "STEM",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0052",
+          "fullName": "Camille Mendoza",
+          "email": "camille.mendoza@example.com",
+          "yearLevel": "Grade 12",
+          "course": "STEM",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0053",
+          "fullName": "Miguel Salvador",
+          "email": "miguel.salvador@example.com",
+          "yearLevel": "Grade 12",
+          "course": "STEM",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0054",
+          "fullName": "Andrea Soriano",
+          "email": "andrea.soriano@example.com",
+          "yearLevel": "Grade 12",
+          "course": "STEM",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0055",
+          "fullName": "Daniel Francisco",
+          "email": "daniel.francisco@example.com",
+          "yearLevel": "Grade 12",
+          "course": "STEM",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0056",
+          "fullName": "Patricia Corpuz",
+          "email": "patricia.corpuz@example.com",
+          "yearLevel": "Grade 12",
+          "course": "STEM",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "eventId": 2,
+      "groupName": "BSBA 4A",
+      "status": "Pending",
+      "createdAt": "2026-11-11T01:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0057",
+          "fullName": "Gabriel Dela Cruz",
+          "email": "gabriel.delacruz@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0058",
+          "fullName": "Nicole Villanueva",
+          "email": "nicole.villanueva@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0059",
+          "fullName": "Joshua Domingo",
+          "email": "joshua.domingo@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0060",
+          "fullName": "Jasmine Gonzales",
+          "email": "jasmine.gonzales@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0061",
+          "fullName": "Christian Pineda",
+          "email": "christian.pineda@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0062",
+          "fullName": "Alyssa Dizon",
+          "email": "alyssa.dizon@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0063",
+          "fullName": "Ramon Reyes",
+          "email": "ramon.reyes@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0064",
+          "fullName": "Trisha Castillo",
+          "email": "trisha.castillo@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "eventId": 2,
+      "groupName": "BSED 4B",
+      "status": "Confirmed",
+      "createdAt": "2026-11-11T02:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0065",
+          "fullName": "Kevin Tolentino",
+          "email": "kevin.tolentino@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0066",
+          "fullName": "Danica Torres",
+          "email": "danica.torres@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0067",
+          "fullName": "Jericho Magno",
+          "email": "jericho.magno@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0068",
+          "fullName": "Mikaela Galang",
+          "email": "mikaela.galang@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0069",
+          "fullName": "Lance Ramos",
+          "email": "lance.ramos@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0070",
+          "fullName": "Sofia Navarro",
+          "email": "sofia.navarro@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0071",
+          "fullName": "Enzo Rivera",
+          "email": "enzo.rivera@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0072",
+          "fullName": "Hannah De Guzman",
+          "email": "hannah.deguzman@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0073",
+          "fullName": "Rico Lacson",
+          "email": "rico.lacson@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0074",
+          "fullName": "Lyka Evangelista",
+          "email": "lyka.evangelista@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "eventId": 3,
+      "groupName": "Blue Team",
+      "status": "Confirmed",
+      "createdAt": "2026-11-11T03:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0075",
+          "fullName": "Dennis Bautista",
+          "email": "dennis.bautista@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0076",
+          "fullName": "Ivy Pascual",
+          "email": "ivy.pascual@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0077",
+          "fullName": "Arvin Lopez",
+          "email": "arvin.lopez@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0078",
+          "fullName": "Jhoanna Hernandez",
+          "email": "jhoanna.hernandez@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0079",
+          "fullName": "Neil Ocampo",
+          "email": "neil.ocampo@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0080",
+          "fullName": "Clarisse Santos",
+          "email": "clarisse.santos@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0081",
+          "fullName": "Juan Navarro",
+          "email": "juan.navarro@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0082",
+          "fullName": "Maria Rivera",
+          "email": "maria.rivera@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0083",
+          "fullName": "Jose De Guzman",
+          "email": "jose.deguzman@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0084",
+          "fullName": "Angel Lacson",
+          "email": "angel.lacson@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "eventId": 3,
+      "groupName": "Gold Team",
+      "status": "Pending",
+      "createdAt": "2026-11-12T04:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0085",
+          "fullName": "Mark Evangelista",
+          "email": "mark.evangelista@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0086",
+          "fullName": "Joy Bautista",
+          "email": "joy.bautista@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0087",
+          "fullName": "Paolo Pascual",
+          "email": "paolo.pascual@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0088",
+          "fullName": "Kristine Lopez",
+          "email": "kristine.lopez@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0089",
+          "fullName": "Carlo Hernandez",
+          "email": "carlo.hernandez@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0090",
+          "fullName": "Bea Ocampo",
+          "email": "bea.ocampo@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0091",
+          "fullName": "Rafael Santos",
+          "email": "rafael.santos@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0092",
+          "fullName": "Camille Aquino",
+          "email": "camille.aquino@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0093",
+          "fullName": "Miguel Manalo",
+          "email": "miguel.manalo@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0094",
+          "fullName": "Andrea Morales",
+          "email": "andrea.morales@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSBA",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "eventId": 5,
+      "groupName": "Student Council",
+      "status": "Confirmed",
+      "createdAt": "2026-11-12T05:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0095",
+          "fullName": "Daniel Agustin",
+          "email": "daniel.agustin@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0096",
+          "fullName": "Patricia Mercado",
+          "email": "patricia.mercado@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0097",
+          "fullName": "Gabriel Garcia",
+          "email": "gabriel.garcia@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0098",
+          "fullName": "Nicole Flores",
+          "email": "nicole.flores@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0099",
+          "fullName": "Joshua Cruz",
+          "email": "joshua.cruz@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0100",
+          "fullName": "Jasmine Valdez",
+          "email": "jasmine.valdez@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0101",
+          "fullName": "Christian Esguerra",
+          "email": "christian.esguerra@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0102",
+          "fullName": "Alyssa Sison",
+          "email": "alyssa.sison@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSED",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "eventId": 5,
+      "groupName": "Glee Club",
+      "status": "Confirmed",
+      "createdAt": "2026-11-12T06:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0103",
+          "fullName": "Ramon Mendoza",
+          "email": "ramon.mendoza@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0104",
+          "fullName": "Trisha Salvador",
+          "email": "trisha.salvador@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0105",
+          "fullName": "Kevin Soriano",
+          "email": "kevin.soriano@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0106",
+          "fullName": "Danica Francisco",
+          "email": "danica.francisco@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0107",
+          "fullName": "Jericho Corpuz",
+          "email": "jericho.corpuz@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0108",
+          "fullName": "Mikaela Dela Cruz",
+          "email": "mikaela.delacruz@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0109",
+          "fullName": "Lance Villanueva",
+          "email": "lance.villanueva@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0110",
+          "fullName": "Sofia Domingo",
+          "email": "sofia.domingo@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0111",
+          "fullName": "Enzo Gonzales",
+          "email": "enzo.gonzales@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0112",
+          "fullName": "Hannah Pineda",
+          "email": "hannah.pineda@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0113",
+          "fullName": "Rico Dizon",
+          "email": "rico.dizon@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0114",
+          "fullName": "Lyka Reyes",
+          "email": "lyka.reyes@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "eventId": 4,
+      "groupName": "BSIT 2A",
+      "status": "Confirmed",
+      "createdAt": "2026-11-13T07:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0115",
+          "fullName": "Dennis Castillo",
+          "email": "dennis.castillo@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0116",
+          "fullName": "Ivy Tolentino",
+          "email": "ivy.tolentino@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0117",
+          "fullName": "Arvin Torres",
+          "email": "arvin.torres@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0118",
+          "fullName": "Jhoanna Magno",
+          "email": "jhoanna.magno@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0119",
+          "fullName": "Neil Galang",
+          "email": "neil.galang@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "eventId": 4,
+      "groupName": "BSIT 2B",
+      "status": "Confirmed",
+      "createdAt": "2026-11-13T08:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0120",
+          "fullName": "Clarisse Ramos",
+          "email": "clarisse.ramos@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0121",
+          "fullName": "Juan Domingo",
+          "email": "juan.domingo@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0122",
+          "fullName": "Maria Gonzales",
+          "email": "maria.gonzales@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0123",
+          "fullName": "Jose Pineda",
+          "email": "jose.pineda@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0124",
+          "fullName": "Angel Dizon",
+          "email": "angel.dizon@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "eventId": 4,
+      "groupName": "BSCS 1A",
+      "status": "Pending",
+      "createdAt": "2026-11-13T09:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0125",
+          "fullName": "Mark Reyes",
+          "email": "mark.reyes@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSCS",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0126",
+          "fullName": "Joy Castillo",
+          "email": "joy.castillo@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSCS",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0127",
+          "fullName": "Paolo Tolentino",
+          "email": "paolo.tolentino@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSCS",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0128",
+          "fullName": "Kristine Torres",
+          "email": "kristine.torres@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSCS",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0129",
+          "fullName": "Carlo Magno",
+          "email": "carlo.magno@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSCS",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "eventId": 4,
+      "groupName": "BSIT 1A",
+      "status": "Confirmed",
+      "createdAt": "2026-11-14T01:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0130",
+          "fullName": "Bea Galang",
+          "email": "bea.galang@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0131",
+          "fullName": "Rafael Ramos",
+          "email": "rafael.ramos@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0132",
+          "fullName": "Camille Navarro",
+          "email": "camille.navarro@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0133",
+          "fullName": "Miguel Rivera",
+          "email": "miguel.rivera@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0134",
+          "fullName": "Andrea De Guzman",
+          "email": "andrea.deguzman@example.com",
+          "yearLevel": "1st Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "eventId": 4,
+      "groupName": "Design Club",
+      "status": "Cancelled",
+      "createdAt": "2026-11-14T02:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0135",
+          "fullName": "Daniel Lacson",
+          "email": "daniel.lacson@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0136",
+          "fullName": "Patricia Evangelista",
+          "email": "patricia.evangelista@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0137",
+          "fullName": "Gabriel Bautista",
+          "email": "gabriel.bautista@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "eventId": 6,
+      "groupName": "Code Club",
+      "status": "Confirmed",
+      "createdAt": "2026-11-14T03:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0138",
+          "fullName": "Nicole Pascual",
+          "email": "nicole.pascual@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0139",
+          "fullName": "Joshua Lopez",
+          "email": "joshua.lopez@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0140",
+          "fullName": "Jasmine Hernandez",
+          "email": "jasmine.hernandez@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0141",
+          "fullName": "Christian Ocampo",
+          "email": "christian.ocampo@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0142",
+          "fullName": "Alyssa Santos",
+          "email": "alyssa.santos@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "eventId": 6,
+      "groupName": "BSIT 4A",
+      "status": "Confirmed",
+      "createdAt": "2026-11-15T04:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0143",
+          "fullName": "Ramon Aquino",
+          "email": "ramon.aquino@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0144",
+          "fullName": "Trisha Manalo",
+          "email": "trisha.manalo@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0145",
+          "fullName": "Kevin Morales",
+          "email": "kevin.morales@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0146",
+          "fullName": "Danica Agustin",
+          "email": "danica.agustin@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0147",
+          "fullName": "Jericho Mercado",
+          "email": "jericho.mercado@example.com",
+          "yearLevel": "4th Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "eventId": 6,
+      "groupName": "BSCS 3A",
+      "status": "Pending",
+      "createdAt": "2026-11-15T05:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0148",
+          "fullName": "Mikaela Garcia",
+          "email": "mikaela.garcia@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSCS",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0149",
+          "fullName": "Lance Flores",
+          "email": "lance.flores@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSCS",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0150",
+          "fullName": "Sofia Cruz",
+          "email": "sofia.cruz@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSCS",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0151",
+          "fullName": "Enzo Valdez",
+          "email": "enzo.valdez@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSCS",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0152",
+          "fullName": "Hannah Esguerra",
+          "email": "hannah.esguerra@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSCS",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "eventId": 6,
+      "groupName": "BSIT 3C",
+      "status": "Confirmed",
+      "createdAt": "2026-11-15T06:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0153",
+          "fullName": "Rico Sison",
+          "email": "rico.sison@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0154",
+          "fullName": "Lyka Mendoza",
+          "email": "lyka.mendoza@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0155",
+          "fullName": "Dennis Salvador",
+          "email": "dennis.salvador@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0156",
+          "fullName": "Ivy Soriano",
+          "email": "ivy.soriano@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0157",
+          "fullName": "Arvin Francisco",
+          "email": "arvin.francisco@example.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "checkedInAt": null
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "eventId": 7,
+      "groupName": "Community Service Org",
+      "status": "Confirmed",
+      "createdAt": "2026-11-16T07:15:00.000Z",
+      "participants": [
+        {
+          "passCode": "CP-0158",
+          "fullName": "Jhoanna Corpuz",
+          "email": "jhoanna.corpuz@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0159",
+          "fullName": "Neil Dela Cruz",
+          "email": "neil.delacruz@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0160",
+          "fullName": "Clarisse Villanueva",
+          "email": "clarisse.villanueva@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0161",
+          "fullName": "Juan Cruz",
+          "email": "juan.cruz@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0162",
+          "fullName": "Maria Valdez",
+          "email": "maria.valdez@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSED",
+          "checkedInAt": null
+        },
+        {
+          "passCode": "CP-0163",
+          "fullName": "Jose Esguerra",
+          "email": "jose.esguerra@example.com",
+          "yearLevel": "2nd Year",
+          "course": "BSED",
+          "checkedInAt": null
+        }
+      ]
+    }
+  ]
+}

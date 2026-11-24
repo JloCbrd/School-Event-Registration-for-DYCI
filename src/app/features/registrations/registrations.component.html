@@ -1,0 +1,273 @@
+<div class="page">
+  <app-page-header
+    title="Registrations"
+    subtitle="Confirm groups, track attendance, and export participant lists."
+  >
+    <button
+      type="button"
+      class="btn btn-outline"
+      [disabled]="loading() || filtered().length === 0"
+      (click)="exportCsv()"
+    >
+      <app-icon name="download" [size]="17" />
+      Export CSV
+    </button>
+    <a class="btn btn-primary" routerLink="/register">
+      <app-icon name="plus" [size]="18" />
+      New registration
+    </a>
+  </app-page-header>
+
+  @if (loading()) {
+    <app-loading-skeleton shape="row" [count]="6" />
+  } @else if (error(); as message) {
+    <app-error-state [message]="message" (retry)="load()" />
+  } @else if (registrations().length === 0) {
+    <app-empty-state
+      icon="clipboard"
+      title="No registrations yet"
+      message="Register the first group and it will show up here."
+    >
+      <a class="btn btn-primary" routerLink="/register">Register participants</a>
+    </app-empty-state>
+  } @else {
+    <div class="filters">
+      <div class="search filters__search">
+        <app-icon name="search" />
+        <input
+          class="input"
+          type="search"
+          placeholder="Search group, name, email, or pass code"
+          aria-label="Search registrations"
+          [(ngModel)]="search"
+        />
+      </div>
+
+      <select class="select filters__select" aria-label="Filter by event" [(ngModel)]="eventFilter">
+        <option [ngValue]="'all'">All events</option>
+        @for (event of eventOptions(); track event.id) {
+          <option [ngValue]="event.id">{{ event.title }}</option>
+        }
+      </select>
+
+      <select class="select filters__select" aria-label="Filter by status" [(ngModel)]="statusFilter">
+        <option [ngValue]="'all'">All statuses</option>
+        @for (status of statuses; track status) {
+          <option [ngValue]="status">{{ status }}</option>
+        }
+      </select>
+    </div>
+
+    <dl class="totals" aria-label="Totals for the current filters">
+      <div>
+        <dt>Registrations</dt>
+        <dd>{{ totals().registrations }}</dd>
+      </div>
+      <div>
+        <dt>Participants</dt>
+        <dd>{{ totals().participants }}</dd>
+      </div>
+      <div>
+        <dt>Pending</dt>
+        <dd>{{ totals().pending }}</dd>
+      </div>
+      <div>
+        <dt>Confirmed</dt>
+        <dd>{{ totals().confirmed }}</dd>
+      </div>
+    </dl>
+
+    @if (filtered().length === 0) {
+      <app-empty-state
+        icon="search"
+        title="No registrations match these filters"
+        message="Try a different search, or clear the filters."
+      >
+        <button type="button" class="btn btn-outline" (click)="clearFilters()">Clear filters</button>
+      </app-empty-state>
+    } @else {
+      @if (selectedPending().length > 0) {
+        <div class="bulk" role="region" aria-label="Bulk actions">
+          <p class="bulk__count">
+            <strong>{{ selectedPending().length }}</strong>
+            {{ selectedPending().length === 1 ? 'registration' : 'registrations' }} selected
+          </p>
+          <button type="button" class="btn btn-sm bulk__clear" (click)="clearSelection()">Clear</button>
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            [disabled]="confirmingSelected()"
+            (click)="confirmSelected()"
+          >
+            <app-icon name="check" [size]="16" />
+            {{ confirmingSelected() ? 'Confirming…' : 'Confirm selected' }}
+          </button>
+        </div>
+      }
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-select">
+                <input
+                  type="checkbox"
+                  class="check"
+                  aria-label="Select all pending registrations on this page"
+                  [checked]="pageFullySelected()"
+                  [indeterminate]="pagePartlySelected()"
+                  [disabled]="!hasPendingOnPage()"
+                  (change)="togglePage($any($event.target).checked)"
+                />
+              </th>
+              <th scope="col">Group</th>
+              <th scope="col">Event</th>
+              <th scope="col">Participants</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (registration of paged(); track registration.id) {
+              <tr [class.is-selected]="isSelected(registration.id)">
+                <td class="col-select" data-label="Select">
+                  @if (registration.status === 'Pending') {
+                    <input
+                      type="checkbox"
+                      class="check"
+                      [attr.aria-label]="'Select ' + registration.groupName"
+                      [checked]="isSelected(registration.id)"
+                      (change)="toggleSelected(registration.id, $any($event.target).checked)"
+                    />
+                  }
+                </td>
+                <td data-label="Group">
+                  <p class="cell-title">{{ registration.groupName }}</p>
+                  @if (registration.type === 'individual') {
+                    <span class="tag-individual">Individual</span>
+                  }
+                  <p class="muted cell-sub">{{ registration.createdAt | date: 'MMM d, y' }}</p>
+                </td>
+                <td data-label="Event">{{ eventTitle(registration.eventId) }}</td>
+                <td data-label="Participants">
+                  {{ registration.participants.length }}
+                  @if (registration.status === 'Confirmed' && checkedIn(registration) > 0) {
+                    <span class="muted cell-sub"> ({{ checkedIn(registration) }} checked in)</span>
+                  }
+                </td>
+                <td data-label="Status">
+                  <select
+                    class="select status-select"
+                    [attr.data-status]="registration.status"
+                    [attr.aria-label]="'Status of ' + registration.groupName"
+                    [value]="registration.status"
+                    [disabled]="updatingId() === registration.id"
+                    (change)="changeStatus(registration, $event)"
+                  >
+                    @for (status of statuses; track status) {
+                      <option [value]="status" [selected]="status === registration.status">{{ status }}</option>
+                    }
+                  </select>
+                </td>
+                <td class="actions">
+                  <button
+                    type="button"
+                    class="btn-icon"
+                    [attr.aria-label]="'View ' + registration.groupName"
+                    (click)="detailId.set(registration.id)"
+                  >
+                    <app-icon name="eye" [size]="18" />
+                  </button>
+                  <a
+                    class="btn-icon"
+                    [routerLink]="['/registrations', registration.id, 'edit']"
+                    [attr.aria-label]="'Edit ' + registration.groupName"
+                  >
+                    <app-icon name="pencil" [size]="18" />
+                  </a>
+                  <button
+                    type="button"
+                    class="btn-icon is-danger"
+                    [attr.aria-label]="'Delete ' + registration.groupName"
+                    (click)="pendingDelete.set(registration)"
+                  >
+                    <app-icon name="trash" [size]="18" />
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <nav class="pager" aria-label="Pages">
+        <p class="muted pager__range">
+          Showing {{ range().from }}–{{ range().to }} of {{ range().total }}
+        </p>
+        @if (pageCount() > 1) {
+          <div class="pager__buttons">
+            <button
+              type="button"
+              class="pager__btn"
+              aria-label="Previous page"
+              [disabled]="currentPage() === 1"
+              (click)="goToPage(currentPage() - 1)"
+            >
+              ‹
+            </button>
+            @for (number of pageNumbers(); track number) {
+              <button
+                type="button"
+                class="pager__btn"
+                [class.is-current]="number === currentPage()"
+                [attr.aria-current]="number === currentPage() ? 'page' : null"
+                (click)="goToPage(number)"
+              >
+                {{ number }}
+              </button>
+            }
+            <button
+              type="button"
+              class="pager__btn"
+              aria-label="Next page"
+              [disabled]="currentPage() === pageCount()"
+              (click)="goToPage(currentPage() + 1)"
+            >
+              ›
+            </button>
+          </div>
+        }
+      </nav>
+    }
+  }
+</div>
+
+@if (detail(); as view) {
+  <app-registration-detail
+    [registration]="view.registration"
+    [event]="view.event"
+    (closed)="detailId.set(null)"
+  />
+}
+
+@if (pendingDelete(); as registration) {
+  <app-confirm-dialog
+    title="Delete this registration?"
+    [message]="'“' + registration.groupName + '” and its ' + registration.participants.length + ' ticket passes will be removed permanently.'"
+    confirmLabel="Delete registration"
+    [busy]="deleting()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="pendingDelete.set(null)"
+  />
+}
+
+@if (pendingCancel(); as registration) {
+  <app-confirm-dialog
+    title="Cancel this registration?"
+    [message]="'“' + registration.groupName + '” will lose its ' + registration.participants.length + (registration.participants.length === 1 ? ' slot' : ' slots') + ' and its tickets will stop working at check-in. You can reopen it later if the event still has room.'"
+    confirmLabel="Cancel registration"
+    [busy]="updatingId() === registration.id"
+    (confirmed)="confirmCancel()"
+    (cancelled)="pendingCancel.set(null)"
+  />
+}

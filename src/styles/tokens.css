@@ -1,0 +1,94 @@
+/*
+  Design tokens. Brand colors come from the Dr. Yanga's Colleges logo:
+  royal blue, gold and white. Components only use the semantic tokens below,
+  so light and dark mode need no component changes.
+*/
+:root {
+  /* Brand palette */
+  --royal-blue: #0a0a9e;
+  --navy: #0b1245;
+  --gold: #fac94f;
+
+  /* Surfaces and text */
+  --ground: #f3f4fb;
+  --surface: #ffffff;
+  --surface-sunken: #eceef9;
+  --line: #d9ddf0;
+  --text: #11153a;
+  --text-muted: #565c85;
+
+  /* Actions */
+  --primary: var(--royal-blue);
+  --primary-hover: #07077c;
+  --on-primary: #ffffff;
+  --accent: var(--gold);
+  --accent-hover: #f5bd36;
+  --on-accent: var(--navy);
+  --focus-ring: #3b3bd6;
+  --danger-solid: #b3261e;
+
+  /* Sidebar */
+  --sidebar-bg: var(--navy);
+  --sidebar-text: #dfe3ff;
+  --sidebar-muted: #9aa3dd;
+  --sidebar-hover: rgb(255 255 255 / 8%);
+
+  /* Status colors */
+  --success-bg: #dff5e9;
+  --success-fg: #14633f;
+  --warning-bg: #fdf0c9;
+  --warning-fg: #7a5400;
+  --danger-bg: #fbe3df;
+  --danger-fg: #a12b1f;
+  --info-bg: #e1e4ff;
+  --info-fg: #1f23a8;
+
+  /* Capacity bar */
+  --bar-open: var(--royal-blue);
+  --bar-almost: #e0a526;
+  --bar-full: #c0392b;
+
+  /* Shape, depth, type */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgb(11 18 69 / 8%);
+  --shadow-md: 0 10px 28px rgb(11 18 69 / 12%);
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --ground: #070a26;
+  --surface: #0f1544;
+  --surface-sunken: #0a0f36;
+  --line: #262e78;
+  --text: #eef0ff;
+  --text-muted: #a8afdd;
+
+  --primary: var(--gold);
+  --primary-hover: #f5bd36;
+  --on-primary: var(--navy);
+  --focus-ring: #fac94f;
+
+  --sidebar-bg: #050820;
+
+  --success-bg: #123b2b;
+  --success-fg: #7ee2b0;
+  --warning-bg: #3d3210;
+  --warning-fg: #fac94f;
+  --danger-bg: #43161a;
+  --danger-fg: #ff9d92;
+  --info-bg: #1c2470;
+  --info-fg: #b6beff;
+
+  --bar-open: #8d98ff;
+  --bar-full: #ff7a6b;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-md: 0 10px 28px rgb(0 0 0 / 45%);
+
+  color-scheme: dark;
+}

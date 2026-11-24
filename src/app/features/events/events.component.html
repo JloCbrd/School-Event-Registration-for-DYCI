@@ -1,0 +1,157 @@
+<div class="page">
+  <app-page-header title="Events" subtitle="Everything students can register for, with live slot counts.">
+    @if (auth.isOrganizer()) {
+      <button type="button" class="btn btn-primary" (click)="openCreate()">
+        <app-icon name="plus" [size]="18" />
+        New event
+      </button>
+    }
+  </app-page-header>
+
+  @if (loading()) {
+    <app-loading-skeleton [count]="6" />
+  } @else if (error(); as message) {
+    <app-error-state [message]="message" (retry)="load()" />
+  } @else if (events().length === 0) {
+    <app-empty-state
+      title="No events yet"
+      [message]="
+        auth.isOrganizer()
+          ? 'Create your first event so students can start registering.'
+          : 'Check back soon. Organizers have not posted any events yet.'
+      "
+    >
+      @if (auth.isOrganizer()) {
+        <button type="button" class="btn btn-primary" (click)="openCreate()">Create event</button>
+      }
+    </app-empty-state>
+  } @else {
+    <div class="toolbar">
+      <div class="search toolbar__search">
+        <app-icon name="search" />
+        <input
+          class="input"
+          type="search"
+          placeholder="Search by event name or venue"
+          aria-label="Search events"
+          [(ngModel)]="search"
+        />
+      </div>
+      <div class="chips" role="group" aria-label="Filter by category">
+        @for (option of categories; track option) {
+          <button
+            type="button"
+            class="chip"
+            [attr.aria-pressed]="category() === option"
+            (click)="category.set(option)"
+          >
+            {{ option }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="cards">
+      @for (event of visibleEvents(); track event.id) {
+        <article class="card" [class.card--ended]="hasEnded(event)">
+          <div class="card__top">
+            <span class="tag" [attr.data-category]="event.category">{{ event.category }}</span>
+            @if (hasEnded(event)) {
+              <span class="card__ended">Ended</span>
+            }
+          </div>
+
+          <h2 class="card__title">{{ event.title }}</h2>
+          <p class="card__description">{{ event.description }}</p>
+
+          <ul class="meta">
+            <li>
+              <app-icon name="calendar" [size]="16" />
+              {{ event.date | date: 'EEE, MMM d, y' }}
+            </li>
+            <li>
+              <app-icon name="clock" [size]="16" />
+              {{ event.date + 'T' + event.time | date: 'h:mm a' }}
+            </li>
+            <li>
+              <app-icon name="pin" [size]="16" />
+              {{ event.venue }}
+            </li>
+          </ul>
+
+          <app-capacity-bar [taken]="takenFor(event)" [capacity]="event.capacity" />
+
+          <div class="card__actions">
+            @if (myEventIds().has(event.id)) {
+              <a class="btn btn-sm card__registered" routerLink="/my-tickets">
+                <app-icon name="check" [size]="16" />
+                Registered
+              </a>
+            } @else if (hasEnded(event)) {
+              <span class="muted card__note">Registration closed</span>
+            } @else if (isFull(event)) {
+              <button type="button" class="btn btn-outline btn-sm" disabled>Full</button>
+            } @else {
+              <a
+                class="btn btn-primary btn-sm"
+                routerLink="/register"
+                [queryParams]="{ event: event.id }"
+              >
+                Register
+              </a>
+            }
+            @if (auth.isOrganizer()) {
+            <span class="card__tools">
+              <button
+                type="button"
+                class="btn-icon"
+                [attr.aria-label]="'Edit ' + event.title"
+                (click)="openEdit(event)"
+              >
+                <app-icon name="pencil" [size]="17" />
+              </button>
+              <button
+                type="button"
+                class="btn-icon is-danger"
+                [attr.aria-label]="'Delete ' + event.title"
+                (click)="requestDelete(event)"
+              >
+                <app-icon name="trash" [size]="17" />
+              </button>
+            </span>
+            }
+          </div>
+        </article>
+      } @empty {
+        <div class="cards__empty">
+          <app-empty-state
+            icon="search"
+            title="No events match your search"
+            message="Try a different name, or switch the category back to All."
+          />
+        </div>
+      }
+    </div>
+  }
+</div>
+
+@if (formOpen()) {
+  <app-event-form
+    [event]="editing()"
+    [minCapacity]="minCapacity()"
+    [saving]="saving()"
+    (save)="saveEvent($event)"
+    (cancel)="closeForm()"
+  />
+}
+
+@if (pendingDelete(); as event) {
+  <app-confirm-dialog
+    title="Delete this event?"
+    [message]="'“' + event.title + '” will be removed permanently. This cannot be undone.'"
+    confirmLabel="Delete event"
+    [busy]="deleting()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="pendingDelete.set(null)"
+  />
+}

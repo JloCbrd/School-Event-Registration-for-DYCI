@@ -1,0 +1,240 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.desk,
+.side {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* ---------- scan box ---------- */
+.scan {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.5rem;
+}
+
+.scan__label {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.scan__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.scan__input {
+  flex: 1;
+}
+
+.scan__input .input {
+  min-height: 3.25rem;
+  padding-left: 3rem;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.scan__row .btn {
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+}
+
+.scan__hint {
+  font-size: 0.875rem;
+}
+
+/* ---------- result ---------- */
+.result__idle {
+  padding: 1.5rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.result__card {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+}
+
+.result__body {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+}
+
+.result__body h2 {
+  font-size: 1.375rem;
+  color: inherit;
+}
+
+.result__body .muted {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.result__body .btn {
+  margin-top: 0.5rem;
+}
+
+.result__card {
+  --flash: transparent; /* ring colour used by the pop animation in check-in.component.ts */
+}
+
+.result__card[data-kind='success'] {
+  --flash: color-mix(in srgb, var(--success-fg) 35%, transparent);
+}
+
+.result__card[data-kind='info'] {
+  --flash: color-mix(in srgb, var(--info-fg) 30%, transparent);
+}
+
+.result__card[data-kind='warning'] {
+  --flash: color-mix(in srgb, var(--warning-fg) 35%, transparent);
+}
+
+.result__card[data-kind='danger'] {
+  --flash: color-mix(in srgb, var(--danger-fg) 35%, transparent);
+}
+
+.result__card[data-kind='success'] {
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+
+.result__card[data-kind='info'] {
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+
+.result__card[data-kind='warning'] {
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+}
+
+.result__card[data-kind='danger'] {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+
+/* ---------- side panels ---------- */
+.attendance {
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.attendance:first-of-type {
+  margin-top: 0.75rem;
+}
+
+.attendance__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.attendance__title {
+  font-weight: 600;
+}
+
+.attendance__count {
+  flex: none;
+  font-size: 0.875rem;
+}
+
+.attendance__track {
+  height: 0.5rem;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-sunken);
+}
+
+.attendance__fill {
+  display: block;
+  height: 100%;
+  background: var(--success-fg);
+  transition: width 0.3s ease;
+}
+
+.recent {
+  display: grid;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.recent__name {
+  font-weight: 600;
+}
+
+.recent__sub,
+.recent__time {
+  font-size: 0.8125rem;
+}
+
+.recent__time {
+  flex: none;
+  text-align: right;
+}
+
+.side__empty {
+  padding-top: 0.75rem;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .scan__row {
+    flex-direction: column;
+  }
+}
+
+/* ---------- hint + sound toggle ---------- */
+.scan__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.scan__sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.scan__sound[aria-pressed='true'] {
+  color: var(--text);
+}

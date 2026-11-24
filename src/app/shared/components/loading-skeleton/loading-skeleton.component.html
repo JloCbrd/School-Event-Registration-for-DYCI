@@ -1,0 +1,5 @@
+<div class="skeleton-list" [attr.data-shape]="shape()" role="status" aria-label="Loading">
+  @for (item of items(); track $index) {
+    <div class="skeleton"></div>
+  }
+</div>

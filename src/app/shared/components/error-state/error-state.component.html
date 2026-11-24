@@ -1,0 +1,11 @@
+<div class="error" role="alert">
+  <span class="error__icon"><app-icon name="alert" [size]="24" /></span>
+  <div class="error__text">
+    <h2>We couldn't load this page</h2>
+    <p>{{ message() }}</p>
+  </div>
+  <button type="button" class="btn btn-outline" (click)="retry.emit()">
+    <app-icon name="refresh" [size]="16" />
+    Try again
+  </button>
+</div>

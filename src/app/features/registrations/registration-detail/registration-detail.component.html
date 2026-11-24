@@ -1,0 +1,61 @@
+<app-modal [title]="registration().groupName" size="lg" (closed)="closed.emit()">
+  <div class="summary">
+    <app-status-badge [status]="registration().status" />
+    <p>
+      <strong>{{ event().title }}</strong>
+      <span class="muted">
+        on {{ event().date | date: 'MMM d, y' }} at {{ event().venue }}
+      </span>
+    </p>
+    <p class="muted">
+      Submitted {{ registration().createdAt | date: 'MMM d, y, h:mm a' }}.
+      {{ checkedIn() }} of {{ registration().participants.length }} checked in.
+    </p>
+  </div>
+
+  <ul class="people">
+    @for (person of registration().participants; track person.passCode) {
+      <li class="person">
+        <div class="person__main">
+          <div class="person__info">
+            <p class="person__name">{{ person.fullName }}</p>
+            <p class="muted person__meta">
+              {{ person.email }}<br />
+              {{ person.yearLevel }}{{ person.course ? ', ' + person.course : '' }}
+            </p>
+          </div>
+          <div class="person__side">
+            <span class="person__code">{{ person.passCode }}</span>
+            @if (person.checkedInAt) {
+              <span class="person__in">
+                <app-icon name="check-circle" [size]="15" />
+                Checked in {{ person.checkedInAt | date: 'h:mm a' }}
+              </span>
+            } @else {
+              <span class="muted person__out">Not checked in</span>
+            }
+          </div>
+          <button
+            type="button"
+            class="btn btn-outline btn-sm"
+            [attr.aria-expanded]="openTicket() === person.passCode"
+            (click)="toggleTicket(person.passCode)"
+          >
+            <app-icon name="ticket" [size]="16" />
+            {{ openTicket() === person.passCode ? 'Hide ticket' : 'Show ticket' }}
+          </button>
+        </div>
+
+        @if (openTicket() === person.passCode) {
+          <div class="person__ticket">
+            <app-ticket-pass [participant]="person" [registration]="registration()" [event]="event()" />
+          </div>
+        }
+      </li>
+    }
+  </ul>
+
+  <div modalFooter class="modal-actions">
+    <button type="button" class="btn btn-primary" (click)="closed.emit()">Done</button>
+  </div>
+</app-modal>

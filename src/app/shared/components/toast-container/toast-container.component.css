@@ -1,0 +1,64 @@
+.toasts {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 200;
+  display: grid;
+  gap: 0.5rem;
+  width: min(24rem, calc(100vw - 2rem));
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0.5rem 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  animation: toast-in 0.2s ease-out;
+}
+
+.toast[data-kind='success'] {
+  border-left-color: var(--success-fg);
+}
+
+.toast[data-kind='success'] > app-icon {
+  color: var(--success-fg);
+}
+
+.toast[data-kind='error'] {
+  border-left-color: var(--danger-fg);
+}
+
+.toast[data-kind='error'] > app-icon {
+  color: var(--danger-fg);
+}
+
+.toast[data-kind='info'] {
+  border-left-color: var(--info-fg);
+}
+
+.toast[data-kind='info'] > app-icon {
+  color: var(--info-fg);
+}
+
+.toast__message {
+  flex: 1;
+  padding-top: 0.05rem;
+  font-size: 0.9375rem;
+}
+
+.toast .btn-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}

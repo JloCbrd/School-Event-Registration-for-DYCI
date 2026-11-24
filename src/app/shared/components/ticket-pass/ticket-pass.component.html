@@ -1,0 +1,55 @@
+<div class="ticket-wrap">
+  <article class="ticket" [attr.aria-label]="'Ticket pass for ' + participant().fullName">
+    <div class="ticket__main">
+      <div class="ticket__school">
+        <img src="images/dyci-logo.png" alt="" width="34" height="34" />
+        <span>Dr. Yanga's Colleges, Inc.</span>
+      </div>
+
+      <h3 class="ticket__event">{{ event().title }}</h3>
+
+      <dl class="ticket__details">
+        <div>
+          <dt>Date</dt>
+          <dd>{{ event().date | date: 'EEE, MMM d, y' }}</dd>
+        </div>
+        <div>
+          <dt>Time</dt>
+          <dd>{{ event().date + 'T' + event().time | date: 'h:mm a' }}</dd>
+        </div>
+        <div>
+          <dt>Venue</dt>
+          <dd>{{ event().venue }}</dd>
+        </div>
+      </dl>
+
+      <div class="ticket__holder">
+        <p class="ticket__name">{{ participant().fullName }}</p>
+        <p class="ticket__group">
+          @if (registration().type !== 'individual') {
+            {{ registration().groupName }},
+          }
+          {{ participant().yearLevel }}
+        </p>
+      </div>
+
+      <div class="ticket__band" aria-hidden="true">
+        <span>★ ★ ★</span>
+        <strong>1950</strong>
+        <span>★ ★ ★</span>
+      </div>
+    </div>
+
+    <div class="ticket__stub">
+      <div class="ticket__qr">
+        @if (qrImage()) {
+          <img [src]="qrImage()" [alt]="'QR code for pass ' + participant().passCode" />
+        }
+      </div>
+      <div class="ticket__code-block">
+        <p class="ticket__code">{{ participant().passCode }}</p>
+        <p class="ticket__hint">Show this at the entrance</p>
+      </div>
+    </div>
+  </article>
+</div>

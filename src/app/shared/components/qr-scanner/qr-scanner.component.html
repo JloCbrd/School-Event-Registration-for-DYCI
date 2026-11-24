@@ -1,0 +1,33 @@
+<div class="scanner">
+  <div class="scanner__view" [class.is-hidden]="state() === 'error'">
+    <!-- muted + playsinline let phones (especially iPhones) play the camera inline. -->
+    <video #video class="scanner__video" muted playsinline aria-label="Camera preview"></video>
+    <span class="scanner__frame" aria-hidden="true"></span>
+    @if (state() === 'starting') {
+      <p class="scanner__overlay">Starting camera…</p>
+    }
+  </div>
+
+  <div class="scanner__bar" aria-live="polite">
+    @switch (state()) {
+      @case ('scanning') {
+        <p class="scanner__status">
+          <app-icon name="camera" [size]="18" />
+          @if (lastCode()) {
+            Last scan: <strong>{{ lastCode() }}</strong>. Ready for the next ticket.
+          } @else {
+            Point the camera at the QR code on the ticket.
+          }
+        </p>
+      }
+      @case ('error') {
+        <p class="scanner__error">
+          <app-icon name="alert" [size]="18" />
+          {{ errorMessage() }}
+        </p>
+        <button type="button" class="btn btn-outline btn-sm" (click)="start()">Try again</button>
+      }
+    }
+    <button type="button" class="btn btn-outline btn-sm" (click)="close()">Close camera</button>
+  </div>
+</div>

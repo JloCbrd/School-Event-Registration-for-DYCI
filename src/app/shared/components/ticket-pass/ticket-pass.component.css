@@ -1,0 +1,188 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+/* The drop shadow sits on the wrapper because the notches below are cut with a mask. */
+.ticket-wrap {
+  max-width: 44rem;
+  filter: drop-shadow(0 6px 14px rgb(11 18 69 / 24%));
+}
+
+.ticket {
+  --notch: 0.8rem;
+  --stub-width: 11.5rem;
+  --stub-height: 8.75rem;
+  display: grid;
+  grid-template-columns: 1fr var(--stub-width);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  break-inside: avoid;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+  /* Two half-circle notches where the stub tears off. */
+  mask:
+    radial-gradient(
+      circle var(--notch) at calc(100% - var(--stub-width)) 0,
+      #0000 calc(var(--notch) - 1px),
+      #000 var(--notch)
+    ),
+    radial-gradient(
+      circle var(--notch) at calc(100% - var(--stub-width)) 100%,
+      #0000 calc(var(--notch) - 1px),
+      #000 var(--notch)
+    );
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+/* ---------- main part (navy) ---------- */
+.ticket__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem 1.5rem 0;
+  border-left: 6px solid var(--gold);
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.ticket__school {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8125rem;
+  color: #c9cff7;
+}
+
+.ticket__event {
+  font-size: clamp(1.25rem, 4.5cqi, 1.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.ticket__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin: 0;
+}
+
+.ticket__details dt {
+  font-size: 0.75rem;
+  color: #aab2ec;
+}
+
+.ticket__details dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.ticket__holder {
+  margin-top: auto;
+}
+
+.ticket__name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.ticket__group {
+  font-size: 0.875rem;
+  color: #c9cff7;
+}
+
+/* Echoes the white band with stars and "1950" in the school seal. */
+.ticket__band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.25rem -1.5rem 0 -1.5rem;
+  padding: 0.4rem 1.5rem;
+  background: #ffffff;
+  color: var(--navy);
+  font-size: 0.8125rem;
+}
+
+.ticket__band span {
+  color: #e0a526;
+  letter-spacing: 0.15em;
+}
+
+.ticket__band strong {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+}
+
+/* ---------- stub (gold) ---------- */
+.ticket__stub {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  border-left: 2px dashed rgb(11 18 69 / 35%);
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.ticket__qr {
+  display: grid;
+  place-items: center;
+  width: 7.25rem;
+  height: 7.25rem;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+}
+
+.ticket__qr img {
+  width: 6.5rem;
+  height: 6.5rem;
+}
+
+.ticket__code-block {
+  text-align: center;
+}
+
+.ticket__code {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.ticket__hint {
+  font-size: 0.75rem;
+  color: rgb(11 18 69 / 80%);
+}
+
+/* ---------- narrow screens: stub moves below ---------- */
+@container (max-width: 34rem) {
+  .ticket {
+    grid-template-columns: 1fr;
+    mask:
+      radial-gradient(
+        circle var(--notch) at 0 calc(100% - var(--stub-height)),
+        #0000 calc(var(--notch) - 1px),
+        #000 var(--notch)
+      ),
+      radial-gradient(
+        circle var(--notch) at 100% calc(100% - var(--stub-height)),
+        #0000 calc(var(--notch) - 1px),
+        #000 var(--notch)
+      );
+    mask-composite: intersect;
+    -webkit-mask-composite: source-in;
+  }
+
+  .ticket__stub {
+    grid-auto-flow: column;
+    justify-content: center;
+    height: var(--stub-height);
+    gap: 1.25rem;
+    border-top: 2px dashed rgb(11 18 69 / 35%);
+    border-left: 0;
+  }
+}

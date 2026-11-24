@@ -1,0 +1,96 @@
+<div class="sign-in">
+  <section class="card" aria-labelledby="sign-in-title">
+    <div class="brand">
+      <img src="images/dyci-logo.png" alt="Dr. Yanga's Colleges seal" width="64" height="64" />
+      <div>
+        <p class="brand__name">CampusPass</p>
+        <p class="muted">School Event Registration</p>
+      </div>
+    </div>
+
+    <h1 id="sign-in-title">Who is using CampusPass?</h1>
+
+    <div class="roles" role="group" aria-label="Choose a role">
+      <button
+        type="button"
+        class="role"
+        [class.is-active]="role() === 'student'"
+        [attr.aria-pressed]="role() === 'student'"
+        (click)="role.set('student')"
+      >
+        <app-icon name="ticket" [size]="22" />
+        <span>
+          <strong>Student</strong>
+          <small>Register and get my QR ticket</small>
+        </span>
+      </button>
+      <button
+        type="button"
+        class="role"
+        [class.is-active]="role() === 'organizer'"
+        [attr.aria-pressed]="role() === 'organizer'"
+        (click)="role.set('organizer')"
+      >
+        <app-icon name="clipboard" [size]="22" />
+        <span>
+          <strong>Organizer</strong>
+          <small>Manage events, confirm, check in</small>
+        </span>
+      </button>
+    </div>
+
+    @switch (role()) {
+      @case ('student') {
+        <form class="form" [formGroup]="studentForm" (ngSubmit)="signInAsStudent()" novalidate>
+          <div class="field">
+            <label for="student-name">Full name</label>
+            <input
+              id="student-name"
+              class="input"
+              type="text"
+              autocomplete="name"
+              formControlName="name"
+              placeholder="e.g. Juan Mendoza"
+            />
+            @if (showError(studentForm.controls.name)) {
+              <p class="field-error">Enter your full name (at least 2 characters).</p>
+            }
+          </div>
+          <div class="field">
+            <label for="student-email">Email</label>
+            <input
+              id="student-email"
+              class="input"
+              type="email"
+              autocomplete="email"
+              formControlName="email"
+              placeholder="e.g. juan.mendoza@example.com"
+            />
+            @if (showError(studentForm.controls.email)) {
+              <p class="field-error">Enter a valid email, like juan@example.com.</p>
+            }
+            <p class="hint">Use the same email you register with. Your tickets are found by email.</p>
+          </div>
+          <button type="submit" class="btn btn-primary">Continue as student</button>
+        </form>
+      }
+      @case ('organizer') {
+        <div class="form">
+          <p class="muted">
+            Organizers create events, confirm registrations, and check participants in at the
+            entrance.
+          </p>
+          <button type="button" class="btn btn-primary" (click)="signInAsOrganizer()">
+            Continue as organizer
+          </button>
+        </div>
+      }
+    }
+
+    <p class="demo-note">
+      <app-icon name="info" [size]="16" />
+      Demo sign-in only. There is no password; a real system would verify school accounts on the
+      server.
+    </p>
+  </section>
+</div>

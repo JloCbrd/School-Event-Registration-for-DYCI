@@ -1,0 +1,80 @@
+{
+  "events": [
+    {
+      "title": "Web Developer Event",
+      "category": "Tech",
+      "date": "2026-11-30",
+      "time": "08:00",
+      "venue": "Elida Campus",
+      "capacity": 150,
+      "description": "required all ccs student attend",
+      "id": 1
+    },
+    {
+      "title": "Webinar for CCS",
+      "category": "Academic",
+      "date": "2026-11-27",
+      "time": "08:00",
+      "venue": "Marciano Campus",
+      "capacity": 50,
+      "description": "testtt",
+      "id": 2
+    }
+  ],
+  "registrations": [
+    {
+      "eventId": 1,
+      "groupName": "Jhon Lorence Cabrido",
+      "type": "individual",
+      "status": "Confirmed",
+      "createdAt": "2026-11-24T14:41:00.490Z",
+      "createdBy": "jlorencecabrido@gmail.com",
+      "participants": [
+        {
+          "fullName": "Jhon Lorence Cabrido",
+          "email": "jlorencecabrido@gmail.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "passCode": "CP-0001",
+          "checkedInAt": "2026-11-24T14:42:40.945Z"
+        }
+      ],
+      "id": 1
+    },
+    {
+      "eventId": 1,
+      "groupName": "BSIT 3C",
+      "type": "group",
+      "status": "Confirmed",
+      "createdAt": "2026-11-24T14:43:56.989Z",
+      "createdBy": "jlorencecabrido@gmail.com",
+      "participants": [
+        {
+          "fullName": "James Santiago",
+          "email": "james@gmail.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "passCode": "CP-0002",
+          "checkedInAt": "2026-11-24T14:44:47.416Z"
+        },
+        {
+          "fullName": "Aren Ortega",
+          "email": "aren@gmail.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "passCode": "CP-0003",
+          "checkedInAt": null
+        },
+        {
+          "fullName": "Raven Potenciano",
+          "email": "raven@gmail.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "passCode": "CP-0004",
+          "checkedInAt": null
+        }
+      ],
+      "id": 2
+    }
+  ]
+}

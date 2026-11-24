@@ -1,0 +1,284 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.filters__search {
+  flex: 2 1 18rem;
+}
+
+.filters__select {
+  flex: 1 1 12rem;
+  width: auto;
+}
+
+/* ---------- totals ---------- */
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0 0 1.25rem;
+  padding: 0.25rem 0.25rem 0;
+}
+
+.totals div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.totals dt {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.totals dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+/* ---------- table ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-sunken);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--text-muted);
+}
+
+.table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cell-title {
+  font-weight: 600;
+}
+
+.cell-sub {
+  font-size: 0.8125rem;
+}
+
+.status-select {
+  width: auto;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.5rem;
+  border-color: transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.status-select[data-status='Pending'] {
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+}
+
+.status-select[data-status='Confirmed'] {
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+
+.status-select[data-status='Cancelled'] {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+
+.status-select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+/* ---------- selection ---------- */
+.col-select {
+  width: 2.75rem;
+  padding-right: 0 !important;
+}
+
+.check {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.table tbody tr.is-selected td {
+  background: var(--info-bg);
+}
+
+.bulk {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.6rem 0.75rem 0.6rem 1rem;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.bulk__count {
+  margin-right: auto;
+}
+
+.bulk__clear {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+/* ---------- pagination ---------- */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.pager__range {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pager__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.pager__btn {
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.pager__btn:hover:not(:disabled):not(.is-current) {
+  background: var(--surface-sunken);
+}
+
+.pager__btn.is-current {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.pager__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- small screens: each row becomes a card ---------- */
+@media (max-width: 760px) {
+  .table-wrap {
+    border: 0;
+    background: transparent;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+
+  .table tr {
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    text-align: right;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    text-align: left;
+  }
+
+  .table td.actions {
+    justify-content: flex-end;
+  }
+
+  .table td.actions::before {
+    content: none;
+  }
+
+  /* Rows that cannot be selected do not need an empty "Select" line. */
+  .table td.col-select:empty {
+    display: none;
+  }
+
+  .table td.col-select {
+    width: auto;
+    padding-right: 1rem !important;
+  }
+}
+
+.tag-individual {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--info-bg);
+  color: var(--info-fg);
+  font-size: 0.75rem;
+  font-weight: 600;
+}

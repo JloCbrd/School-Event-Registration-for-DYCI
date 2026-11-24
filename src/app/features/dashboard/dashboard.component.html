@@ -1,0 +1,144 @@
+<div class="page">
+  <app-page-header
+    title="Overview"
+    subtitle="Registrations and open slots across upcoming school events."
+  >
+    <a class="btn btn-primary" routerLink="/register">
+      <app-icon name="plus" [size]="18" />
+      Register participants
+    </a>
+  </app-page-header>
+
+  @if (loading()) {
+    <app-loading-skeleton [count]="4" />
+  } @else if (error(); as message) {
+    <app-error-state [message]="message" (retry)="load()" />
+  } @else {
+    <dl class="stats">
+      <div class="stats__item">
+        <dt>Upcoming events</dt>
+        <dd>{{ stats().upcomingEvents }}</dd>
+      </div>
+      <div class="stats__item">
+        <dt>Registrations</dt>
+        <dd>{{ stats().registrations }}</dd>
+      </div>
+      <div class="stats__item">
+        <dt>Participants</dt>
+        <dd>{{ stats().participants }}</dd>
+      </div>
+      <div class="stats__item">
+        <dt>Slots left</dt>
+        <dd>{{ stats().slotsLeft }}</dd>
+      </div>
+    </dl>
+
+    <div class="grid">
+      @if (nextEvent(); as event) {
+        <section class="panel next" aria-labelledby="next-title">
+          <p class="next__when">{{ startsIn(event) }}</p>
+          <h2 id="next-title">{{ event.title }}</h2>
+          <ul class="next__meta">
+            <li>
+              <app-icon name="calendar" [size]="16" />
+              {{ event.date | date: 'EEEE, MMMM d, y' }}
+            </li>
+            <li>
+              <app-icon name="clock" [size]="16" />
+              {{ event.date + 'T' + event.time | date: 'h:mm a' }}
+            </li>
+            <li>
+              <app-icon name="pin" [size]="16" />
+              {{ event.venue }}
+            </li>
+          </ul>
+          <app-capacity-bar [taken]="takenFor(event)" [capacity]="event.capacity" />
+          <div class="next__actions">
+            <a
+              class="btn btn-accent"
+              routerLink="/register"
+              [queryParams]="{ event: event.id }"
+              [attr.aria-disabled]="takenFor(event) >= event.capacity"
+            >
+              Register participants
+            </a>
+            <a class="btn next__ghost" routerLink="/registrations">View registrations</a>
+          </div>
+        </section>
+      } @else {
+        <app-empty-state
+          title="No upcoming events"
+          message="Create an event to start collecting registrations."
+        >
+          <a class="btn btn-primary" routerLink="/events">Go to events</a>
+        </app-empty-state>
+      }
+
+      <section class="panel" aria-labelledby="status-title">
+        <h2 id="status-title" class="panel-title">Registration status</h2>
+        @if (stats().registrations > 0) {
+          <div class="segments" role="img" aria-label="Share of registrations by status">
+            @for (item of statusBreakdown(); track item.status) {
+              <span
+                class="segments__part"
+                [attr.data-status]="item.status"
+                [style.width.%]="item.share"
+              ></span>
+            }
+          </div>
+          <ul class="legend">
+            @for (item of statusBreakdown(); track item.status) {
+              <li>
+                <app-status-badge [status]="item.status" />
+                <strong>{{ item.count }}</strong>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="muted empty-note">No registrations yet. They will be counted here.</p>
+        }
+      </section>
+    </div>
+
+    <div class="grid grid--lists">
+      <section class="panel" aria-labelledby="upcoming-title">
+        <div class="panel-head">
+          <h2 id="upcoming-title" class="panel-title">Upcoming events</h2>
+          <a routerLink="/events">See all events</a>
+        </div>
+        @for (event of upcoming().slice(0, 5); track event.id) {
+          <div class="row">
+            <div class="row__text">
+              <p class="row__title">{{ event.title }}</p>
+              <p class="muted row__sub">{{ event.date | date: 'MMM d, y' }} at {{ event.venue }}</p>
+            </div>
+            <app-capacity-bar [taken]="takenFor(event)" [capacity]="event.capacity" />
+          </div>
+        } @empty {
+          <p class="muted empty-note">No upcoming events yet.</p>
+        }
+      </section>
+
+      <section class="panel" aria-labelledby="recent-title">
+        <div class="panel-head">
+          <h2 id="recent-title" class="panel-title">Recent registrations</h2>
+          <a routerLink="/registrations">See all</a>
+        </div>
+        @for (registration of recentRegistrations(); track registration.id) {
+          <div class="row row--recent">
+            <div class="row__text">
+              <p class="row__title">{{ registration.groupName }}</p>
+              <p class="muted row__sub">
+                {{ eventTitle(registration.eventId) }}, {{ registration.participants.length }}
+                {{ registration.participants.length === 1 ? 'person' : 'people' }}
+              </p>
+            </div>
+            <app-status-badge [status]="registration.status" />
+          </div>
+        } @empty {
+          <p class="muted empty-note">Nothing registered yet. Register the first group to see it here.</p>
+        }
+      </section>
+    </div>
+  }
+</div>

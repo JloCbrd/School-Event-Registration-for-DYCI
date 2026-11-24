@@ -1,0 +1,14 @@
+<span class="badge" [attr.data-status]="status()">
+  @switch (status()) {
+    @case ('Confirmed') {
+      <app-icon name="check" [size]="14" />
+    }
+    @case ('Cancelled') {
+      <app-icon name="x" [size]="14" />
+    }
+    @default {
+      <app-icon name="clock" [size]="14" />
+    }
+  }
+  {{ status() }}
+</span>

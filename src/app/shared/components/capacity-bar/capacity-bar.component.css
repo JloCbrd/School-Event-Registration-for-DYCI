@@ -1,0 +1,51 @@
+:host {
+  display: block;
+}
+
+.capacity {
+  --bar-color: var(--bar-open);
+}
+
+.capacity[data-level='almost'] {
+  --bar-color: var(--bar-almost);
+}
+
+.capacity[data-level='full'] {
+  --bar-color: var(--bar-full);
+}
+
+.capacity__track {
+  display: flex;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-sunken);
+}
+
+.capacity__fill {
+  background: var(--bar-color);
+  transition: width 0.3s ease;
+}
+
+.capacity__incoming {
+  background: repeating-linear-gradient(135deg, var(--bar-color) 0 4px, transparent 4px 8px);
+  opacity: 0.7;
+  transition: width 0.3s ease;
+}
+
+.capacity__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.capacity__tag {
+  color: var(--text);
+}
+
+.capacity[data-level='full'] .capacity__tag {
+  color: var(--danger-fg);
+}

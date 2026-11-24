@@ -1,0 +1,265 @@
+<div class="page">
+  <app-page-header
+    [title]="isEditMode ? 'Edit registration' : 'Register participants'"
+    [subtitle]="
+      isEditMode
+        ? 'Add, change, or remove participants. Saved participants keep their pass codes.'
+        : 'Sign up a class, club, or team for one event. Every person gets a ticket pass.'
+    "
+  />
+
+  @if (loading()) {
+    <app-loading-skeleton [count]="2" />
+  } @else if (loadError(); as message) {
+    <app-error-state [message]="message" (retry)="load()" />
+  } @else if (created(); as registration) {
+    @if (auth.isStudent()) {
+      <!-- ================= Success (student): wait for confirmation ================= -->
+      <section class="panel success__header" aria-labelledby="success-title">
+        <span class="success__icon"><app-icon name="check-circle" [size]="30" /></span>
+        <div class="success__text">
+          <h2 id="success-title">Registration submitted</h2>
+          <p>
+            {{ registration.groupName }}, {{ registration.participants.length }}
+            {{ registration.participants.length === 1 ? 'participant' : 'participants' }}. Status:
+            <app-status-badge [status]="registration.status" />
+          </p>
+          <p class="muted">
+            Your QR ticket and pass code will appear in My Tickets once an organizer confirms this
+            registration.
+          </p>
+        </div>
+        <div class="success__actions">
+          <a class="btn btn-primary" routerLink="/my-tickets">View my tickets</a>
+          <button type="button" class="btn btn-outline" (click)="registerAnother()">
+            Register again
+          </button>
+        </div>
+      </section>
+    } @else {
+    <!-- ================= Success (organizer): tickets ================= -->
+    <section class="success" aria-labelledby="success-title">
+      <div class="panel success__header no-print">
+        <span class="success__icon"><app-icon name="check-circle" [size]="30" /></span>
+        <div class="success__text">
+          <h2 id="success-title">Registration submitted</h2>
+          <p>
+            {{ registration.participants.length }}
+            {{ registration.participants.length === 1 ? 'ticket pass is' : 'ticket passes are' }}
+            ready for {{ registration.groupName }}. Status:
+            <app-status-badge [status]="registration.status" />
+          </p>
+          <p class="muted">An organizer confirms the registration before anyone can check in.</p>
+        </div>
+        <div class="success__actions">
+          <button type="button" class="btn btn-outline" (click)="print()">
+            <app-icon name="printer" [size]="17" />
+            Print tickets
+          </button>
+          <button type="button" class="btn btn-primary" (click)="registerAnother()">
+            Register another group
+          </button>
+          <a class="btn btn-outline" routerLink="/registrations">View registrations</a>
+        </div>
+      </div>
+
+      @if (createdEvent(); as event) {
+        <div class="tickets print-area">
+          @for (person of registration.participants; track person.passCode) {
+            <app-ticket-pass [participant]="person" [registration]="registration" [event]="event" />
+          }
+        </div>
+      }
+    </section>
+    }
+  } @else if (!isEditMode && openEvents().length === 0) {
+    <app-empty-state
+      title="No events are open for registration"
+      message="Create an upcoming event first, then come back to register participants."
+    >
+      <a class="btn btn-primary" routerLink="/events">Go to events</a>
+    </app-empty-state>
+  } @else {
+    <!-- ================= Form ================= -->
+    <div class="layout">
+      <form id="register-form" class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <section class="panel form__section" aria-labelledby="details-title">
+          <h2 id="details-title" class="panel-title">Registration details</h2>
+
+          @if (editing(); as saved) {
+            <p class="edit-note">
+              Editing <strong>{{ saved.groupName }}</strong>
+              <app-status-badge [status]="saved.status" />
+            </p>
+          }
+
+          <div class="seg" role="group" aria-label="Registration type">
+            <button
+              type="button"
+              class="seg__btn"
+              [class.is-active]="registrationType() === 'individual'"
+              [attr.aria-pressed]="registrationType() === 'individual'"
+              (click)="setType('individual')"
+            >
+              Individual
+            </button>
+            <button
+              type="button"
+              class="seg__btn"
+              [class.is-active]="registrationType() === 'group'"
+              [attr.aria-pressed]="registrationType() === 'group'"
+              (click)="setType('group')"
+            >
+              Group
+            </button>
+          </div>
+
+          <div class="form__grid">
+            @if (isEditMode) {
+              <div class="field">
+                <span class="label">Event</span>
+                <p class="readonly">{{ selectedEvent()?.title ?? 'Deleted event' }}</p>
+                <p class="hint">The event cannot be changed. Create a new registration instead.</p>
+              </div>
+            } @else {
+            <div class="field">
+              <label for="event">Event</label>
+              <select id="event" class="select" formControlName="eventId">
+                <option [ngValue]="null" disabled>Choose an event</option>
+                @for (event of openEvents(); track event.id) {
+                  <option [ngValue]="event.id" [disabled]="isFull(event)">
+                    {{ event.title }} ({{ isFull(event) ? 'Full' : slotsLeftFor(event) + ' left' }})
+                  </option>
+                }
+              </select>
+              @if (form.controls.eventId.touched && form.controls.eventId.invalid) {
+                <p class="field-error">Choose the event you are registering for.</p>
+              }
+            </div>
+            }
+
+            @if (registrationType() === 'group') {
+              <div class="field">
+                <label for="group">Group name</label>
+                <input
+                  id="group"
+                  class="input"
+                  type="text"
+                  autocomplete="off"
+                  formControlName="groupName"
+                  placeholder="e.g. BSIT 3A or Glee Club"
+                />
+                @if (form.controls.groupName.touched && form.controls.groupName.invalid) {
+                  <p class="field-error">Enter a group name of at least 2 characters.</p>
+                }
+              </div>
+            }
+          </div>
+        </section>
+
+        <section class="form__section" aria-labelledby="participants-title">
+          <div class="form__section-head">
+            <div>
+              <h2 id="participants-title" class="panel-title">Participants</h2>
+              <p class="muted">{{ participantCount() }} of {{ registrationType() === 'group' ? maxParticipants : 1 }} added</p>
+            </div>
+            @if (registrationType() === 'group') {
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                [disabled]="participantCount() >= maxParticipants"
+                (click)="addParticipant()"
+              >
+                <app-icon name="plus" [size]="16" />
+                Add participant
+              </button>
+            }
+          </div>
+
+          @if (participants.errors?.['overCapacity']; as capacity) {
+            <p class="banner" role="alert">
+              <app-icon name="alert" [size]="18" />
+              Only {{ capacity.slotsLeft }} {{ capacity.slotsLeft === 1 ? 'slot is' : 'slots are' }} left
+              for this event. Remove {{ capacity.requested - capacity.slotsLeft }}
+              {{ capacity.requested - capacity.slotsLeft === 1 ? 'participant' : 'participants' }} to continue.
+            </p>
+          }
+
+          <div class="rows">
+            @for (group of participants.controls; track group; let i = $index) {
+              <app-participant-row
+                [group]="group"
+                [index]="i"
+                [canRemove]="canRemove(group)"
+                [checkedIn]="isCheckedIn(group)"
+                [emailIssue]="emailIssue(group)"
+                (remove)="removeParticipant(i)"
+              />
+            }
+          </div>
+        </section>
+      </form>
+
+      <!-- ================= Summary ================= -->
+      <aside class="panel summary" aria-labelledby="summary-title">
+        <h2 id="summary-title" class="panel-title">Summary</h2>
+
+        @if (selectedEvent(); as event) {
+          <div class="summary__event">
+            <p class="summary__name">{{ event.title }}</p>
+            <p class="muted">{{ event.date | date: 'EEE, MMM d, y' }} at {{ event.venue }}</p>
+          </div>
+          <app-capacity-bar
+            [taken]="takenSlots()"
+            [capacity]="event.capacity"
+            [incoming]="participantCount()"
+          />
+          <p class="summary__count">
+            <strong>{{ participantCount() }}</strong>
+            {{ participantCount() === 1 ? 'participant' : 'participants' }} in this registration
+          </p>
+        } @else {
+          <p class="muted">Choose an event to see how many slots are left.</p>
+        }
+
+        @if (submitError(); as message) {
+          <p class="banner" role="alert">
+            <app-icon name="alert" [size]="18" />
+            {{ message }}
+          </p>
+        }
+
+        <button
+          type="submit"
+          form="register-form"
+          class="btn btn-primary summary__submit"
+          [disabled]="submitting()"
+        >
+          @if (isEditMode) {
+            {{ submitting() ? 'Saving…' : 'Save changes' }}
+          } @else {
+            {{ submitting() ? 'Submitting…' : 'Submit registration' }}
+          }
+        </button>
+        @if (isEditMode) {
+          <a class="btn btn-outline summary__submit" routerLink="/registrations">Cancel</a>
+          <p class="muted summary__note">New participants get new pass codes when you save.</p>
+        } @else {
+          <p class="muted summary__note">
+            New registrations start as Pending until an organizer confirms them.
+          </p>
+        }
+      </aside>
+    </div>
+  }
+</div>
+
+@if (confirmingIndividual()) {
+  <app-confirm-dialog
+    title="Switch to individual?"
+    [message]="'Individual keeps only Participant 1. The other ' + (participantCount() - 1) + ' ' + (participantCount() === 2 ? 'participant' : 'participants') + ' will be removed from this form.'"
+    confirmLabel="Remove others"
+    (confirmed)="confirmIndividual()"
+    (cancelled)="confirmingIndividual.set(false)"
+  />
+}

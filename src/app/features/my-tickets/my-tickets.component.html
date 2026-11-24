@@ -1,0 +1,149 @@
+<div class="page">
+  <app-page-header
+    [title]="'Hi, ' + (auth.session()?.name ?? 'student')"
+    subtitle="Your registrations and ticket passes. Show the QR code at the entrance."
+  >
+    <a class="btn btn-primary" routerLink="/register">
+      <app-icon name="plus" [size]="18" />
+      Register for an event
+    </a>
+  </app-page-header>
+
+  @if (loading()) {
+    <app-loading-skeleton [count]="2" />
+  } @else if (error(); as message) {
+    <app-error-state [message]="message" (retry)="load()" />
+  } @else if (entries().length === 0) {
+    <app-empty-state
+      icon="ticket"
+      title="No tickets yet"
+      [message]="
+        'Nothing is registered under ' +
+        auth.session()?.email +
+        ' yet. Register for an event, or ask your group leader to use this email.'
+      "
+    >
+      <a class="btn btn-primary" routerLink="/events">Browse events</a>
+    </app-empty-state>
+  } @else {
+    <div class="chips" role="group" aria-label="Filter by status">
+      <button
+        type="button"
+        class="chip"
+        [attr.aria-pressed]="statusFilter() === 'all'"
+        (click)="statusFilter.set('all')"
+      >
+        All ({{ counts().all }})
+      </button>
+      @for (status of statuses; track status) {
+        <button
+          type="button"
+          class="chip"
+          [attr.aria-pressed]="statusFilter() === status"
+          (click)="statusFilter.set(status)"
+        >
+          {{ status }} ({{ counts()[status] }})
+        </button>
+      }
+    </div>
+
+    <div class="entries">
+      @for (entry of visible(); track entry.registration.id) {
+        <section class="panel entry" [class.entry--ended]="entry.ended">
+          <header class="entry__head">
+            <div>
+              <h2 class="entry__title">{{ entry.event?.title ?? 'Deleted event' }}</h2>
+              @if (entry.event; as event) {
+                <p class="muted">
+                  {{ event.date | date: 'EEE, MMM d, y' }} ·
+                  {{ event.date + 'T' + event.time | date: 'h:mm a' }} · {{ event.venue }}
+                </p>
+              }
+              <p class="entry__group">
+                {{ entry.registration.groupName }} ·
+                {{ entry.registration.participants.length }}
+                {{ entry.registration.participants.length === 1 ? 'participant' : 'participants' }}
+                @if (entry.submittedByMe) {
+                  <span class="entry__mine">Submitted by you</span>
+                }
+              </p>
+            </div>
+            <div class="entry__status">
+              <app-status-badge [status]="entry.registration.status" />
+              @if (entry.ended) {
+                <span class="muted entry__ended">Event ended</span>
+              }
+            </div>
+          </header>
+
+          @switch (entry.registration.status) {
+            @case ('Confirmed') {
+              <div class="entry__tools no-print">
+                <button type="button" class="btn btn-outline btn-sm" (click)="print(entry)">
+                  <app-icon name="printer" [size]="16" />
+                  Print or save as PDF
+                </button>
+              </div>
+              <div class="tickets" [class.print-area]="printingId() === entry.registration.id">
+                @if (entry.event; as event) {
+                  @for (person of entry.passes; track person.passCode) {
+                    <div class="ticket-item">
+                      <app-ticket-pass
+                        [participant]="person"
+                        [registration]="entry.registration"
+                        [event]="event"
+                      />
+                      @if (person.checkedInAt) {
+                        <p class="checked">
+                          <app-icon name="check-circle" [size]="16" />
+                          Checked in {{ person.checkedInAt | date: 'MMM d, h:mm a' }}
+                        </p>
+                      }
+                    </div>
+                  }
+                }
+              </div>
+            }
+            @case ('Pending') {
+              <p class="note note--pending">
+                <app-icon name="clock" [size]="18" />
+                Waiting for an organizer to confirm. Your QR ticket and pass code will appear here
+                once it is confirmed.
+              </p>
+              @if (canCancel(entry)) {
+                <button type="button" class="btn btn-outline btn-sm entry__cancel" (click)="pendingCancel.set(entry)">
+                  Cancel registration
+                </button>
+              }
+            }
+            @case ('Cancelled') {
+              <p class="note note--cancelled">
+                <app-icon name="x" [size]="18" />
+                This registration was cancelled. No ticket is issued.
+              </p>
+            }
+          }
+        </section>
+      } @empty {
+        <app-empty-state
+          icon="search"
+          title="Nothing here"
+          message="No registrations have this status."
+        >
+          <button type="button" class="btn btn-outline" (click)="statusFilter.set('all')">Show all</button>
+        </app-empty-state>
+      }
+    </div>
+  }
+</div>
+
+@if (pendingCancel(); as entry) {
+  <app-confirm-dialog
+    title="Cancel this registration?"
+    [message]="'“' + entry.registration.groupName + '” will be cancelled and its slots given back to the event.'"
+    confirmLabel="Cancel registration"
+    [busy]="cancelling()"
+    (confirmed)="confirmCancel()"
+    (cancelled)="pendingCancel.set(null)"
+  />
+}

@@ -1,0 +1,68 @@
+.summary {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  margin-bottom: 1.25rem;
+}
+
+.people {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.person {
+  padding: 0.9rem 1rem;
+}
+
+.person + .person {
+  border-top: 1px solid var(--line);
+}
+
+.person__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.person__info {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.person__name {
+  font-weight: 600;
+}
+
+.person__meta {
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.person__side {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 9rem;
+  font-size: 0.8125rem;
+}
+
+.person__code {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.person__in {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--success-fg);
+  font-weight: 600;
+}
+
+.person__ticket {
+  margin-top: 1rem;
+}

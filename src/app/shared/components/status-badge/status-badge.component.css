@@ -1,0 +1,29 @@
+:host {
+  display: inline-flex;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.65rem 0.2rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge[data-status='Pending'] {
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+}
+
+.badge[data-status='Confirmed'] {
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+
+.badge[data-status='Cancelled'] {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}

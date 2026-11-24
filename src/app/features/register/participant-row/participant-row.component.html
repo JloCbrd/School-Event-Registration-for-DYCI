@@ -1,0 +1,84 @@
+<div class="row" role="group" [attr.aria-label]="'Participant ' + (index() + 1)" [formGroup]="group()">
+  <div class="row__head">
+    <h3 class="row__title">
+      Participant {{ index() + 1 }}
+      @if (group().controls.passCode.value; as code) {
+        <span class="row__code">{{ code }}</span>
+      }
+      @if (checkedIn()) {
+        <span class="row__checked">Checked in</span>
+      }
+    </h3>
+    <button
+      type="button"
+      class="btn-icon is-danger"
+      [attr.aria-label]="'Remove participant ' + (index() + 1)"
+      [title]="checkedIn() ? 'Checked-in participants cannot be removed' : ''"
+      [disabled]="!canRemove()"
+      (click)="remove.emit()"
+    >
+      <app-icon name="trash" [size]="17" />
+    </button>
+  </div>
+
+  <div class="row__grid">
+    <div class="field">
+      <label [for]="'name-' + index()">Full name</label>
+      <input
+        [id]="'name-' + index()"
+        class="input"
+        type="text"
+        autocomplete="off"
+        formControlName="fullName"
+        placeholder="e.g. Juan Dela Cruz"
+      />
+      @if (nameError(); as message) {
+        <p class="field-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label [for]="'email-' + index()">Email</label>
+      <input
+        [id]="'email-' + index()"
+        class="input"
+        [class.is-invalid]="emailIssue() !== null"
+        type="email"
+        autocomplete="off"
+        formControlName="email"
+        placeholder="e.g. juan@example.com"
+      />
+      @if (emailError(); as message) {
+        <p class="field-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label [for]="'year-' + index()">Year level</label>
+      <select [id]="'year-' + index()" class="select" formControlName="yearLevel">
+        <option value="" disabled>Choose one</option>
+        @for (level of yearLevels; track level) {
+          <option [value]="level">{{ level }}</option>
+        }
+      </select>
+      @if (yearError(); as message) {
+        <p class="field-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label [for]="'course-' + index()">Course or strand <span class="optional">(optional)</span></label>
+      <input
+        [id]="'course-' + index()"
+        class="input"
+        type="text"
+        autocomplete="off"
+        formControlName="course"
+        placeholder="e.g. BSIT"
+      />
+      @if (courseError(); as message) {
+        <p class="field-error">{{ message }}</p>
+      }
+    </div>
+  </div>
+</div>

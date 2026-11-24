@@ -1,0 +1,81 @@
+<div class="page">
+  <app-page-header
+    title="FormArray lab"
+    subtitle="The small experiment we built before adding FormArray to the Register page."
+  />
+
+  <div class="steps">
+    <!-- ================= Step 1 ================= -->
+    <section class="panel step" aria-labelledby="step1-title">
+      <h2 id="step1-title" class="panel-title">Step 1: FormArray of FormControls</h2>
+      <p class="muted">
+        Each row is one <code>FormControl</code>. <code>push()</code> adds a row,
+        <code>removeAt(i)</code> removes one.
+      </p>
+
+      @for (control of names.controls; track control; let i = $index) {
+        <div class="line">
+          <input
+            class="input"
+            type="text"
+            [formControl]="control"
+            [attr.aria-label]="'Name ' + (i + 1)"
+            [placeholder]="'Name ' + (i + 1)"
+          />
+          <button type="button" class="btn-icon is-danger" [attr.aria-label]="'Remove name ' + (i + 1)" (click)="removeName(i)">
+            <app-icon name="trash" [size]="17" />
+          </button>
+        </div>
+      } @empty {
+        <p class="muted">The array is empty. Add a name.</p>
+      }
+
+      <button type="button" class="btn btn-outline btn-sm" (click)="addName()">
+        <app-icon name="plus" [size]="16" />
+        Add name
+      </button>
+
+      <dl class="facts">
+        <div><dt>length</dt><dd>{{ names.length }}</dd></div>
+        <div><dt>valid</dt><dd>{{ names.valid }}</dd></div>
+      </dl>
+      <pre class="value">{{ names.value | json }}</pre>
+    </section>
+
+    <!-- ================= Step 2 ================= -->
+    <section class="panel step" aria-labelledby="step2-title">
+      <h2 id="step2-title" class="panel-title">Step 2: FormArray of FormGroups</h2>
+      <p class="muted">
+        Each row is a <code>FormGroup</code> with its own validators. This is the pattern the
+        Register page uses for participants.
+      </p>
+
+      <form [formGroup]="form" class="rows">
+        <div formArrayName="people" class="rows">
+          @for (person of people.controls; track person; let i = $index) {
+            <div class="line" [formGroupName]="i">
+              <input class="input" type="text" formControlName="name" [attr.aria-label]="'Person ' + (i + 1) + ' name'" placeholder="Name" />
+              <input class="input" type="email" formControlName="email" [attr.aria-label]="'Person ' + (i + 1) + ' email'" placeholder="Email" />
+              <button type="button" class="btn-icon is-danger" [attr.aria-label]="'Remove person ' + (i + 1)" (click)="removePerson(i)">
+                <app-icon name="trash" [size]="17" />
+              </button>
+            </div>
+          } @empty {
+            <p class="muted">The array is empty. Add a person.</p>
+          }
+        </div>
+      </form>
+
+      <button type="button" class="btn btn-outline btn-sm" (click)="addPerson()">
+        <app-icon name="plus" [size]="16" />
+        Add person
+      </button>
+
+      <dl class="facts">
+        <div><dt>length</dt><dd>{{ people.length }}</dd></div>
+        <div><dt>valid</dt><dd>{{ form.valid }}</dd></div>
+      </dl>
+      <pre class="value">{{ form.value | json }}</pre>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid var(--danger-fg);
+  border-radius: var(--radius-md);
+  background: var(--danger-bg);
+}
+
+.error__icon {
+  color: var(--danger-fg);
+}
+
+.error__text {
+  flex: 1 1 18rem;
+}
+
+h2 {
+  font-size: 1.125rem;
+  color: var(--danger-fg);
+}
+
+p {
+  margin-top: 0.25rem;
+  color: var(--text);
+}

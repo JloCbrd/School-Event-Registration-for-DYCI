@@ -1,0 +1,91 @@
+<app-modal [title]="isEditing ? 'Edit event' : 'New event'" (closed)="cancel.emit()">
+  <form id="event-form" class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="event-title">Event name</label>
+      <input
+        id="event-title"
+        class="input"
+        type="text"
+        formControlName="title"
+        placeholder="e.g. Research Congress"
+      />
+      @if (error('title'); as message) {
+        <p class="field-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="form__row">
+      <div class="field">
+        <label for="event-category">Category</label>
+        <select id="event-category" class="select" formControlName="category">
+          @for (category of categories; track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="event-capacity">Capacity</label>
+        <input id="event-capacity" class="input" type="number" min="1" formControlName="capacity" />
+        @if (error('capacity'); as message) {
+          <p class="field-error">{{ message }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="form__row">
+      <div class="field">
+        <label for="event-date">Date</label>
+        <input id="event-date" class="input" type="date" formControlName="date" />
+        @if (error('date'); as message) {
+          <p class="field-error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="event-time">Start time</label>
+        <input id="event-time" class="input" type="time" formControlName="time" />
+        @if (error('time'); as message) {
+          <p class="field-error">{{ message }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="event-venue">Venue</label>
+      <input
+        id="event-venue"
+        class="input"
+        type="text"
+        formControlName="venue"
+        placeholder="e.g. Gymnasium"
+      />
+      @if (error('venue'); as message) {
+        <p class="field-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="event-description">Description</label>
+      <textarea
+        id="event-description"
+        class="textarea"
+        rows="3"
+        formControlName="description"
+        placeholder="What will happen, and who is it for?"
+      ></textarea>
+      @if (error('description'); as message) {
+        <p class="field-error">{{ message }}</p>
+      }
+    </div>
+  </form>
+
+  <div modalFooter class="modal-actions">
+    <button type="button" class="btn btn-outline" [disabled]="saving()" (click)="cancel.emit()">
+      Cancel
+    </button>
+    <button type="submit" form="event-form" class="btn btn-primary" [disabled]="saving()">
+      {{ saving() ? 'Saving…' : isEditing ? 'Save changes' : 'Create event' }}
+    </button>
+  </div>
+</app-modal>

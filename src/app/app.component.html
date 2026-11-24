@@ -1,0 +1,94 @@
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="shell">
+  @if (auth.session(); as session) {
+  <header class="topbar no-print">
+    <button
+      type="button"
+      class="btn-icon topbar__button"
+      aria-label="Open menu"
+      aria-controls="sidebar"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="openMenu()"
+    >
+      <app-icon name="menu" [size]="22" />
+    </button>
+    <span class="topbar__brand">
+      <img src="images/dyci-logo.png" alt="" width="30" height="30" />
+      CampusPass
+    </span>
+    <button
+      type="button"
+      class="btn-icon topbar__button"
+      [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+      (click)="theme.toggle()"
+    >
+      <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" [size]="20" />
+    </button>
+  </header>
+
+  @if (menuOpen()) {
+    <div class="scrim no-print" (click)="closeMenu()"></div>
+  }
+
+  <aside id="sidebar" class="sidebar no-print" [class.sidebar--open]="menuOpen()">
+    <div class="brand">
+      <img src="images/dyci-logo.png" alt="Dr. Yanga's Colleges seal" width="52" height="52" />
+      <div>
+        <p class="brand__name">CampusPass</p>
+        <p class="brand__school">Dr. Yanga's Colleges, Inc.</p>
+      </div>
+    </div>
+
+    <nav aria-label="Main">
+      <ul class="nav">
+        @for (link of links(); track link.path) {
+          <li>
+            <a
+              class="nav__link"
+              [routerLink]="link.path"
+              routerLinkActive="is-active"
+              ariaCurrentWhenActive="page"
+              (click)="closeMenu()"
+            >
+              <app-icon [name]="link.icon" [size]="20" />
+              {{ link.label }}
+              @if (link.showPending && pendingCount(); as count) {
+                <span class="nav__badge" [attr.aria-label]="count + ' pending'">{{ count }}</span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="sidebar__footer">
+      <div class="user">
+        <p class="user__name">{{ session.role === 'organizer' ? 'Organizer' : session.name }}</p>
+        <p class="user__role">
+          {{ session.role === 'organizer' ? 'Event staff' : session.email }}
+        </p>
+        <div class="user__actions">
+          @if (session.role === 'organizer') {
+            <a class="user__link" routerLink="/lab" (click)="closeMenu()">FormArray lab</a>
+          }
+          <button type="button" class="user__link" (click)="signOut()">Switch user</button>
+        </div>
+      </div>
+      <button type="button" class="theme-toggle" (click)="theme.toggle()">
+        <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" [size]="18" />
+        {{ theme.theme() === 'dark' ? 'Light mode' : 'Dark mode' }}
+      </button>
+      <p class="since">Bocaue, Bulacan. Since 1950.</p>
+    </div>
+  </aside>
+
+  }
+
+  <!-- One outlet for every page. Without a session (sign-in page) it fills the whole screen. -->
+  <main id="main" class="content" [class.content--full]="!auth.session()" tabindex="-1">
+    <router-outlet />
+  </main>
+</div>
+
+<app-toast-container />

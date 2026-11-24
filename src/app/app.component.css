@@ -1,0 +1,233 @@
+:host {
+  --sidebar-width: 16.5rem;
+  display: block;
+}
+
+/* ---------- sidebar ---------- */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  width: var(--sidebar-width);
+  padding: 1.5rem 1rem 1.25rem;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0 0.5rem;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.brand__school {
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--sidebar-muted);
+}
+
+.nav {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  color: var(--sidebar-text);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.nav__link:hover {
+  background: var(--sidebar-hover);
+}
+
+.nav__link.is-active {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.nav__badge {
+  min-width: 1.5rem;
+  margin-left: auto;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav__link.is-active .nav__badge {
+  background: var(--navy);
+  color: var(--gold);
+}
+
+.sidebar__footer {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding: 0 0.25rem;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.65rem;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--sidebar-text);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--sidebar-hover);
+}
+
+.since {
+  font-size: 0.8125rem;
+  color: var(--sidebar-muted);
+}
+
+/* ---------- content ---------- */
+.content {
+  min-height: 100dvh;
+  margin-left: var(--sidebar-width);
+}
+
+.content:focus {
+  outline: none;
+}
+
+/* ---------- top bar (small screens only) ---------- */
+.topbar,
+.scrim {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    background: var(--sidebar-bg);
+    color: #ffffff;
+  }
+
+  .topbar__button {
+    color: #ffffff;
+  }
+
+  .topbar__button:hover:not(:disabled) {
+    background: var(--sidebar-hover);
+    color: #ffffff;
+  }
+
+  .topbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    visibility: hidden;
+  }
+
+  .sidebar--open {
+    transform: none;
+    visibility: visible;
+  }
+
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    display: block;
+    background: rgb(5 8 32 / 55%);
+  }
+
+  .content {
+    margin-left: 0;
+    min-height: 0;
+  }
+}
+
+/* ---------- signed-in user ---------- */
+.user {
+  display: grid;
+  gap: 0.15rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.user__name {
+  color: var(--sidebar-text);
+  font-weight: 700;
+}
+
+.user__role {
+  color: var(--sidebar-muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.user__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.35rem;
+}
+
+.user__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sidebar-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.content.content--full {
+  margin-left: 0;
+}

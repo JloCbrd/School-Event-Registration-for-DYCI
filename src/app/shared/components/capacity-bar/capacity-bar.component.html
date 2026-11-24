@@ -1,0 +1,27 @@
+<div class="capacity" [attr.data-level]="level()">
+  <div
+    class="capacity__track"
+    role="progressbar"
+    aria-label="Slots taken"
+    aria-valuemin="0"
+    [attr.aria-valuemax]="capacity()"
+    [attr.aria-valuenow]="total()"
+  >
+    <span class="capacity__fill" [style.width.%]="takenPercent()"></span>
+    <span class="capacity__incoming" [style.width.%]="incomingPercent()"></span>
+  </div>
+  <div class="capacity__meta">
+    <span>{{ total() }} of {{ capacity() }} slots taken</span>
+    @switch (level()) {
+      @case ('full') {
+        <strong class="capacity__tag">Full</strong>
+      }
+      @case ('almost') {
+        <strong class="capacity__tag">Almost full</strong>
+      }
+      @default {
+        <span>{{ slotsLeft() }} left</span>
+      }
+    }
+  </div>
+</div>
