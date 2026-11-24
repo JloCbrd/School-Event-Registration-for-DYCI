@@ -1,7 +1,7 @@
 <div class="page">
   <app-page-header
     title="Overview"
-    subtitle="Registrations and open slots across upcoming school events."
+    subtitle="Registrations and the slots left in each upcoming school event."
   >
     <a class="btn btn-primary" routerLink="/register">
       <app-icon name="plus" [size]="18" />
@@ -27,9 +27,22 @@
         <dt>Participants</dt>
         <dd>{{ stats().participants }}</dd>
       </div>
-      <div class="stats__item">
-        <dt>Slots left</dt>
-        <dd>{{ stats().slotsLeft }}</dd>
+      <div class="stats__item" [class.stats__item--alert]="stats().fullEvents > 0">
+        <dt>Full events</dt>
+        <dd>{{ stats().fullEvents }}</dd>
+        <p class="stats__note">
+          @if (stats().upcomingEvents === 0) {
+            No upcoming events
+          } @else if (stats().fullEvents === stats().upcomingEvents) {
+            Every upcoming event is full
+          } @else if (stats().almostFull > 0) {
+            {{ stats().almostFull }} almost full
+          } @else if (stats().fullEvents === 0) {
+            Every event has room
+          } @else {
+            The rest still have room
+          }
+        </p>
       </div>
     </dl>
 
@@ -103,16 +116,25 @@
     <div class="grid grid--lists">
       <section class="panel" aria-labelledby="upcoming-title">
         <div class="panel-head">
-          <h2 id="upcoming-title" class="panel-title">Upcoming events</h2>
+          <h2 id="upcoming-title" class="panel-title">Slots per event</h2>
           <a routerLink="/events">See all events</a>
         </div>
-        @for (event of upcoming().slice(0, 5); track event.id) {
-          <div class="row">
+        <p class="muted panel-note">
+          Each event has its own limit. Slots left in one event cannot be used for another.
+        </p>
+        @for (item of eventSlots().slice(0, 5); track item.event.id) {
+          <div class="row row--slots" [attr.data-level]="item.level">
             <div class="row__text">
-              <p class="row__title">{{ event.title }}</p>
-              <p class="muted row__sub">{{ event.date | date: 'MMM d, y' }} at {{ event.venue }}</p>
+              <p class="row__title">{{ item.event.title }}</p>
+              <p class="muted row__sub">
+                {{ item.event.date | date: 'MMM d, y' }} at {{ item.event.venue }}
+              </p>
             </div>
-            <app-capacity-bar [taken]="takenFor(event)" [capacity]="event.capacity" />
+            <p class="row__left" [attr.aria-label]="item.left + ' slots left in ' + item.event.title">
+              <strong>{{ item.left }}</strong>
+              <span>{{ item.left === 1 ? 'slot' : 'slots' }} left</span>
+            </p>
+            <app-capacity-bar [taken]="item.taken" [capacity]="item.event.capacity" />
           </div>
         } @empty {
           <p class="muted empty-note">No upcoming events yet.</p>

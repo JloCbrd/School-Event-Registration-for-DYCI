@@ -9,6 +9,8 @@ import { EventService } from '@core/services/event.service';
 import { RegistrationService } from '@core/services/registration.service';
 import { describeHttpError } from '@core/utils/http-error';
 import {
+  CapacityLevel,
+  capacityLevel,
   countParticipants,
   isPast,
   slotsTaken,
@@ -22,6 +24,14 @@ import { IconComponent } from '@shared/components/icon/icon.component';
 import { LoadingSkeletonComponent } from '@shared/components/loading-skeleton/loading-skeleton.component';
 import { PageHeaderComponent } from '@shared/components/page-header/page-header.component';
 import { StatusBadgeComponent } from '@shared/components/status-badge/status-badge.component';
+
+/** Slots for one event. Slots are never added across events: each event has its own limit. */
+interface EventSlots {
+  event: CampusEvent;
+  taken: number;
+  left: number;
+  level: CapacityLevel;
+}
 
 /** Overview page: key numbers, the next event, status breakdown, and recent activity. */
 @Component({
@@ -56,17 +66,33 @@ export class DashboardComponent implements OnInit {
 
   protected readonly nextEvent = computed(() => this.upcoming()[0] ?? null);
 
+  protected readonly eventSlots = computed<EventSlots[]>(() => {
+    const registrations = this.registrations();
+    return this.upcoming().map((event) => {
+      const taken = slotsTaken(event.id, registrations);
+      return {
+        event,
+        taken,
+        left: Math.max(0, event.capacity - taken),
+        level: capacityLevel(taken, event.capacity),
+      };
+    });
+  });
+
+  /*
+   * We used to show one "Slots left" total for all events. It looked like free space
+   * even when the event a student wanted was already full, so the dashboard now
+   * counts full and almost-full events instead.
+   */
   protected readonly stats = computed(() => {
     const registrations = this.registrations();
-    const slotsLeft = this.upcoming().reduce(
-      (total, event) => total + Math.max(0, event.capacity - slotsTaken(event.id, registrations)),
-      0,
-    );
+    const slots = this.eventSlots();
     return {
-      upcomingEvents: this.upcoming().length,
+      upcomingEvents: slots.length,
       registrations: registrations.length,
       participants: countParticipants(registrations),
-      slotsLeft,
+      fullEvents: slots.filter((s) => s.level === 'full').length,
+      almostFull: slots.filter((s) => s.level === 'almost').length,
     };
   });
 

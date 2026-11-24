@@ -4,7 +4,7 @@
       "title": "Web Developer Event",
       "category": "Tech",
       "date": "2026-11-30",
-      "time": "08:00",
+      "time": "09:00",
       "venue": "Elida Campus",
       "capacity": 150,
       "description": "required all ccs student attend",
@@ -19,6 +19,16 @@
       "capacity": 50,
       "description": "testtt",
       "id": 2
+    },
+    {
+      "title": "Individual Interview",
+      "category": "Academic",
+      "date": "2026-11-26",
+      "time": "10:00",
+      "venue": "SANDBOX",
+      "capacity": 1,
+      "description": "test",
+      "id": 3
     }
   ],
   "registrations": [
@@ -63,7 +73,7 @@
           "yearLevel": "3rd Year",
           "course": "BSIT",
           "passCode": "CP-0003",
-          "checkedInAt": null
+          "checkedInAt": "2026-11-24T15:50:02.740Z"
         },
         {
           "fullName": "Raven Potenciano",
@@ -71,10 +81,67 @@
           "yearLevel": "3rd Year",
           "course": "BSIT",
           "passCode": "CP-0004",
-          "checkedInAt": null
+          "checkedInAt": "2026-11-24T15:50:07.460Z"
         }
       ],
       "id": 2
+    },
+    {
+      "eventId": 2,
+      "groupName": "Aica Limpahan",
+      "type": "individual",
+      "status": "Confirmed",
+      "createdAt": "2026-11-24T15:44:34.943Z",
+      "createdBy": "jlorencecabrido@gmail.com",
+      "participants": [
+        {
+          "fullName": "Aica Limpahan",
+          "email": "lmphnaica@gmail.com",
+          "yearLevel": "2nd Year",
+          "course": "BSIT",
+          "passCode": "CP-0005",
+          "checkedInAt": "2026-11-24T15:45:20.814Z"
+        }
+      ],
+      "id": 3
+    },
+    {
+      "eventId": 3,
+      "groupName": "Jhon Lorence Cabrido",
+      "type": "individual",
+      "status": "Confirmed",
+      "createdAt": "2026-11-24T15:48:24.724Z",
+      "createdBy": "jlorencecabrido@gmail.com",
+      "participants": [
+        {
+          "fullName": "Jhon Lorence Cabrido",
+          "email": "jlorencecabrido@gmail.com",
+          "yearLevel": "3rd Year",
+          "course": "",
+          "passCode": "CP-0006",
+          "checkedInAt": "2026-11-24T15:49:04.628Z"
+        }
+      ],
+      "id": 4
+    },
+    {
+      "eventId": 2,
+      "groupName": "Kimberly Cabrido",
+      "type": "individual",
+      "status": "Confirmed",
+      "createdAt": "2026-11-24T15:51:11.665Z",
+      "createdBy": "jlorencecabrido@gmail.com",
+      "participants": [
+        {
+          "fullName": "Kimberly Cabrido",
+          "email": "kim@gmail.com",
+          "yearLevel": "3rd Year",
+          "course": "BSIT",
+          "passCode": "CP-0007",
+          "checkedInAt": "2026-11-24T15:52:00.561Z"
+        }
+      ],
+      "id": 5
     }
   ]
 }

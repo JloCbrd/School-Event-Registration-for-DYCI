@@ -29,6 +29,17 @@
   line-height: 1.1;
 }
 
+.stats__note {
+  margin-top: 0.2rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.stats__item--alert dd,
+.stats__item--alert .stats__note {
+  color: var(--danger-fg);
+}
+
 /* ---------- layout ---------- */
 .grid {
   display: grid;
@@ -157,6 +168,56 @@
 
 .row--recent {
   grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* Slots per event: name on the left, the remaining number big on the right, bar underneath. */
+.panel-note {
+  margin: -0.25rem 0 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.row--slots {
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 0.5rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid transparent;
+}
+
+.row--slots app-capacity-bar {
+  grid-column: 1 / -1;
+}
+
+.row--slots[data-level='almost'] {
+  border-left-color: var(--warning-fg);
+}
+
+.row--slots[data-level='full'] {
+  border-left-color: var(--danger-fg);
+}
+
+.row__left {
+  display: grid;
+  justify-items: end;
+  line-height: 1.1;
+}
+
+.row__left strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.row__left span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.row--slots[data-level='full'] .row__left strong {
+  color: var(--danger-fg);
+}
+
+.row--slots[data-level='almost'] .row__left strong {
+  color: var(--warning-fg);
 }
 
 .row__title {
