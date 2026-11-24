@@ -112,11 +112,18 @@
   color: var(--text);
 }
 
-.actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.25rem;
+/* The cell stays a real table cell (so its border lines up with the row);
+   the flex layout lives on the wrapper inside it. */
+.table td.actions {
+  width: 1%;
+  text-align: right;
   white-space: nowrap;
+}
+
+.actions__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 /* ---------- selection ---------- */
@@ -255,6 +262,7 @@
   }
 
   .table td.actions {
+    width: auto;
     justify-content: flex-end;
   }
 

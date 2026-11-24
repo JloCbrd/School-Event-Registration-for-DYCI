@@ -170,29 +170,31 @@
                   </select>
                 </td>
                 <td class="actions">
-                  <button
-                    type="button"
-                    class="btn-icon"
-                    [attr.aria-label]="'View ' + registration.groupName"
-                    (click)="detailId.set(registration.id)"
-                  >
-                    <app-icon name="eye" [size]="18" />
-                  </button>
-                  <a
-                    class="btn-icon"
-                    [routerLink]="['/registrations', registration.id, 'edit']"
-                    [attr.aria-label]="'Edit ' + registration.groupName"
-                  >
-                    <app-icon name="pencil" [size]="18" />
-                  </a>
-                  <button
-                    type="button"
-                    class="btn-icon is-danger"
-                    [attr.aria-label]="'Delete ' + registration.groupName"
-                    (click)="pendingDelete.set(registration)"
-                  >
-                    <app-icon name="trash" [size]="18" />
-                  </button>
+                  <div class="actions__inner">
+                    <button
+                      type="button"
+                      class="btn-icon"
+                      [attr.aria-label]="'View ' + registration.groupName"
+                      (click)="detailId.set(registration.id)"
+                    >
+                      <app-icon name="eye" [size]="18" />
+                    </button>
+                    <a
+                      class="btn-icon"
+                      [routerLink]="['/registrations', registration.id, 'edit']"
+                      [attr.aria-label]="'Edit ' + registration.groupName"
+                    >
+                      <app-icon name="pencil" [size]="18" />
+                    </a>
+                    <button
+                      type="button"
+                      class="btn-icon is-danger"
+                      [attr.aria-label]="'Delete ' + registration.groupName"
+                      (click)="pendingDelete.set(registration)"
+                    >
+                      <app-icon name="trash" [size]="18" />
+                    </button>
+                  </div>
                 </td>
               </tr>
             }
