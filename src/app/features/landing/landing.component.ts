@@ -176,6 +176,17 @@ export class LandingComponent implements OnInit {
     });
   }
 
+  /**
+   * Scrolls to a section without changing the URL. A plain href="#features"
+   * makes the router run, and our router setting (scroll to top on every
+   * navigation) jumped the page straight back up.
+   */
+  protected scrollTo(event: Event, id: string): void {
+    event.preventDefault();
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+  }
+
   protected startsIn(event: CampusEvent): string {
     return startsLabel(event);
   }

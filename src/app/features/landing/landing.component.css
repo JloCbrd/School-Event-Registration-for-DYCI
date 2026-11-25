@@ -317,7 +317,6 @@ h2 {
   font-weight: 700;
 }
 
-/* The "Checked in" card floating under the ticket. */
 /* The "Checked in" card, on its own line under the ticket. */
 .toast-card {
   justify-self: start;
@@ -791,7 +790,6 @@ h2 {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  
   .hero__visual {
     margin-top: 0;
   }
