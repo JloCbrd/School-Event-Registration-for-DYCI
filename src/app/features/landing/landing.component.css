@@ -1,4 +1,10 @@
+/*
+  Landing page. Colours come from the app's tokens (tokens.css), so light and
+  dark mode work without extra rules. The hero, the organizer cards and the CTA
+  band keep a fixed background in both modes, so their text colours are fixed too.
+*/
 :host {
+  --nav-height: 4.5rem;
   display: block;
   background: var(--ground);
   color: var(--text);
@@ -9,8 +15,20 @@
   margin-inline: auto;
 }
 
+/* Anchored sections stop below the sticky bar instead of under it. */
+section[id] {
+  scroll-margin-top: var(--nav-height);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
 .eyebrow {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
   color: var(--primary);
   font-size: 0.8125rem;
   font-weight: 700;
@@ -23,6 +41,16 @@ h2 {
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 3vw, 2.375rem);
   line-height: 1.15;
+  text-wrap: balance;
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.btn:hover .arrow {
+  transform: translateX(3px);
 }
 
 /* ---------- top bar ---------- */
@@ -31,21 +59,23 @@ h2 {
   top: 0;
   z-index: 20;
   border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px);
 }
 
 .nav__inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* brand | centred links | actions */
   align-items: center;
   gap: 2rem;
-  min-height: 4rem;
+  min-height: var(--nav-height);
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  width: fit-content;
   color: var(--text);
   text-decoration: none;
 }
@@ -58,87 +88,162 @@ h2 {
 
 .nav__links {
   display: flex;
-  gap: 1.5rem;
+  gap: 2.25rem;
 }
 
 .nav__links a {
+  position: relative;
+  padding: 0.25rem 0;
   color: var(--text-muted);
   font-weight: 600;
   text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+/* Gold underline that grows on hover. */
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -0.2rem;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
 }
 
 .nav__links a:hover {
   color: var(--text);
 }
 
+.nav__links a:hover::after {
+  transform: scaleX(1);
+}
+
 .nav__actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-left: auto;
+  justify-self: end;
+  gap: 0.75rem;
+}
+
+.nav__btn {
+  padding: 0.55rem 1.1rem;
 }
 
 .icon-btn {
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.375rem;
+  height: 2.375rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: transparent;
   color: var(--text);
   cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: var(--surface-sunken);
 }
 
 /* ---------- hero (always navy, like the sidebar) ---------- */
 .hero {
+  position: relative;
   overflow: hidden;
-  padding: 4.5rem 0 5rem;
+  padding: 5rem 0 5.5rem;
   background:
-    radial-gradient(60rem 30rem at 85% 10%, rgb(250 201 79 / 16%), transparent 60%),
+    radial-gradient(55rem 28rem at 88% 0%, rgb(250 201 79 / 18%), transparent 60%),
+    radial-gradient(40rem 26rem at 0% 100%, rgb(59 59 214 / 35%), transparent 65%),
     var(--navy);
   color: #fff;
 }
 
+/* Faint dot grid for texture. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 9%) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 90%);
+  pointer-events: none;
+}
+
 .hero__inner {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   align-items: center;
-  gap: 3rem;
+  gap: 3.5rem;
 }
 
-.hero .eyebrow {
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgb(250 201 79 / 35%);
+  border-radius: 999px;
+  background: rgb(250 201 79 / 8%);
   color: var(--gold);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pill__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgb(250 201 79 / 20%);
 }
 
 .hero h1 {
+  color: #fff;
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
-  line-height: 1.08;
+  font-size: clamp(2.25rem, 4.4vw, 3.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.hero h1 em {
+  color: var(--gold);
+  font-style: normal;
 }
 
 .hero__lead {
   max-width: 32rem;
-  margin-top: 1.25rem;
+  margin-top: 1.35rem;
   color: #d5d9f5;
   font-size: 1.125rem;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .hero__cta {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 2rem;
+  margin-top: 2.25rem;
 }
 
 .hero__btn {
-  padding: 0.8rem 1.4rem;
+  padding: 0.85rem 1.5rem;
   font-size: 1rem;
 }
 
+.hero .btn-accent {
+  box-shadow: 0 10px 24px -10px rgb(250 201 79 / 70%);
+}
+
 .hero .btn-outline {
-  border-color: rgb(255 255 255 / 40%);
+  border-color: rgb(255 255 255 / 35%);
   background: transparent;
   color: #fff;
 }
@@ -148,42 +253,57 @@ h2 {
 }
 
 .stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2.5rem;
-  margin-top: 2.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 0 2.75rem;
+  margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgb(255 255 255 / 15%);
+  border-top: 1px solid rgb(255 255 255 / 14%);
 }
 
-.stats dt {
+.stat {
+  display: flex;
+  flex-direction: column-reverse; /* number on top, label under it */
+}
+
+.stat dd {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat dt {
+  margin-top: 0.2rem;
   color: #aab2e8;
   font-size: 0.8125rem;
 }
 
-.stats dd {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+.hero__visual {
+  display: grid;
+  gap: 1.25rem;
+  align-self: start;
+  margin-top: 3rem; /* lines the ticket up with the headline, not the stats */
 }
 
 .hero__ticket {
-  position: relative;
-  transform: rotate(-2.5deg);
+  display: grid;
+  gap: 0.85rem;
   transition: transform 0.3s ease;
 }
 
+/* A small lift instead of a tilt: rotating the ticket (it uses a CSS mask for
+   its notches) made some browsers stop drawing its text until hovered. */
 .hero__ticket:hover {
-  transform: rotate(0deg);
+  transform: translateY(-4px);
 }
 
 .hero__tag {
-  position: absolute;
-  top: -0.9rem;
-  right: 1.25rem;
-  z-index: 1;
-  padding: 0.2rem 0.65rem;
+  justify-self: end;
+  margin-right: 1.25rem;
+  padding: 0.25rem 0.75rem;
   border-radius: 999px;
   background: var(--gold);
   color: var(--navy);
@@ -191,13 +311,74 @@ h2 {
   font-weight: 700;
 }
 
+/* The "Checked in" card floating under the ticket. */
+/* The "Checked in" card, on its own line under the ticket. */
+.toast-card {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1rem 0.7rem 0.75rem;
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 45%);
+  animation: float 5s ease-in-out infinite;
+}
+
+.toast-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: #dff5e9;
+  color: #14633f;
+}
+
+.toast-card span:last-child {
+  display: grid;
+  line-height: 1.25;
+}
+
+.toast-card strong {
+  font-size: 0.9375rem;
+}
+
+.toast-card small {
+  color: #565c85;
+  font-size: 0.75rem;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 /* ---------- sections ---------- */
 .section {
-  padding: 5rem 0;
+  padding: 5.5rem 0;
 }
 
 .section--tinted {
   background: var(--surface-sunken);
+}
+
+.section__intro {
+  max-width: 38rem;
+}
+
+.section__lead {
+  margin-top: 0.75rem;
+  color: var(--text-muted);
+  font-size: 1.0625rem;
+  line-height: 1.6;
 }
 
 .section__head {
@@ -205,7 +386,28 @@ h2 {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1rem 2rem;
+}
+
+/* ---------- cards shared by features, audiences and events ---------- */
+.feature,
+.audience,
+.event {
+  padding: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.feature:hover,
+.event:hover {
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--line));
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
 }
 
 /* ---------- features ---------- */
@@ -213,36 +415,27 @@ h2 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
-  margin-top: 2.5rem;
-}
-
-.feature,
-.audience,
-.event {
-  padding: 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  margin-top: 2.75rem;
 }
 
 .feature h3,
 .audience h3 {
-  margin-top: 1rem;
+  margin-top: 1.1rem;
   font-size: 1.125rem;
 }
 
 .feature p {
-  margin-top: 0.4rem;
+  margin-top: 0.45rem;
   color: var(--text-muted);
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .feature__icon {
   display: inline-grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 999px;
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: 0.85rem;
   background: var(--gold);
   color: var(--navy);
 }
@@ -251,21 +444,22 @@ h2 {
 .steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-top: 2.5rem;
+  gap: 1.5rem;
+  margin-top: 2.75rem;
   padding: 0;
   list-style: none;
-  counter-reset: none;
 }
 
 .step {
   position: relative;
-  padding: 1.5rem;
+  padding: 1.6rem;
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
 }
 
 .step--staff {
+  border-color: transparent;
   background: var(--navy);
   color: #fff;
 }
@@ -273,8 +467,8 @@ h2 {
 .step__num {
   display: inline-grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.375rem;
+  height: 2.375rem;
   border-radius: 999px;
   background: var(--gold);
   color: var(--navy);
@@ -282,7 +476,7 @@ h2 {
 }
 
 .step__who {
-  margin-top: 1rem;
+  margin-top: 1.1rem;
   color: var(--primary);
   font-size: 0.75rem;
   font-weight: 700;
@@ -300,9 +494,9 @@ h2 {
 }
 
 .step p:last-child {
-  margin-top: 0.4rem;
+  margin-top: 0.45rem;
   color: var(--text-muted);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .step--staff p:last-child {
@@ -314,7 +508,7 @@ h2 {
   content: '→';
   position: absolute;
   top: 50%;
-  right: -1.05rem;
+  right: -1.2rem;
   color: var(--text-muted);
   font-size: 1.1rem;
   transform: translateY(-50%);
@@ -325,13 +519,46 @@ h2 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
-  margin-top: 2rem;
+  margin-top: 2.25rem;
 }
 
 .event {
   display: grid;
   align-content: start;
-  gap: 0.45rem;
+  gap: 0.5rem;
+}
+
+.event__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+/* Calendar-style date block. */
+.event__date {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.5rem;
+  padding: 0.4rem 0;
+  border-radius: var(--radius-md);
+  background: var(--navy);
+  color: #fff;
+  line-height: 1.1;
+}
+
+.event__date span {
+  color: var(--gold);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.event__date strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
 }
 
 .event__when {
@@ -341,15 +568,15 @@ h2 {
 }
 
 .event h3 {
-  margin-bottom: 0.25rem;
-  font-size: 1.125rem;
+  margin-top: 0.15rem;
+  font-size: 1.0625rem;
   line-height: 1.3;
 }
 
 .event__meta {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   color: var(--text-muted);
   font-size: 0.9375rem;
 }
@@ -365,12 +592,8 @@ h2 {
   gap: 1.25rem;
 }
 
-.audience ul {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0.75rem 0 0;
-  padding-left: 1.2rem;
-  color: var(--text-muted);
+.audience {
+  padding: 2rem;
 }
 
 .audience--dark {
@@ -379,14 +602,92 @@ h2 {
   color: #fff;
 }
 
-.audience--dark ul {
+.checklist {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+}
+
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  line-height: 1.45;
+}
+
+.checklist app-icon {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--success-fg);
+}
+
+.audience--dark .checklist {
   color: #d5d9f5;
+}
+
+.audience--dark .checklist app-icon {
+  color: var(--gold);
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.faq__list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.faq__item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary app-icon {
+  flex: none;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+
+.faq__item[open] summary app-icon {
+  transform: rotate(45deg);
+}
+
+.faq__item p {
+  padding: 0 1.25rem 1.2rem;
+  color: var(--text-muted);
+  line-height: 1.6;
 }
 
 /* ---------- closing call to action ---------- */
 .cta {
-  padding: 4rem 0;
-  background: var(--gold);
+  padding: 4.5rem 0;
+  background:
+    radial-gradient(40rem 20rem at 100% 0%, rgb(255 255 255 / 30%), transparent 60%),
+    var(--gold);
   color: var(--navy);
 }
 
@@ -395,12 +696,19 @@ h2 {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.5rem 3rem;
+}
+
+.cta__lead {
+  margin-top: 0.6rem;
+  color: rgb(11 18 69 / 75%);
+  font-size: 1.0625rem;
 }
 
 .cta .btn-accent {
   background: var(--navy);
   color: #fff;
+  box-shadow: 0 12px 26px -12px rgb(11 18 69 / 60%);
 }
 
 .cta .btn-accent:hover {
@@ -409,7 +717,7 @@ h2 {
 
 /* ---------- footer ---------- */
 .footer {
-  padding: 1.75rem 0;
+  padding: 2rem 0;
   border-top: 1px solid var(--line);
   color: var(--text-muted);
   font-size: 0.875rem;
@@ -418,18 +726,68 @@ h2 {
 .footer__inner {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1.5rem;
+  gap: 1rem 2rem;
+}
+
+.brand--small .brand__name {
+  font-size: 1.125rem;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer__links a {
+  color: var(--text-muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer__links a:hover {
+  color: var(--text);
+}
+
+.footer__note {
+  flex-basis: 100%;
+}
+
+/* ---------- headings on fixed-colour backgrounds ----------
+   base.css gives every h1/h2/h3 the theme text colour (dark in light mode,
+   light in dark mode). These sections keep the same background in both
+   modes, so their headings need a fixed colour too. */
+.hero h1,
+.step--staff h3,
+.audience--dark h3 {
+  color: #fff;
+}
+
+.cta h2 {
+  color: var(--navy);
 }
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 960px) {
-  .hero__inner {
+  .nav__inner {
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+  }
+
+  .nav__links {
+    display: none;
+  }
+
+  .hero__inner,
+  .faq {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero__ticket {
-    transform: none;
+  
+  .hero__visual {
+    margin-top: 0;
   }
 
   .features,
@@ -447,16 +805,24 @@ h2 {
 }
 
 @media (max-width: 640px) {
-  .nav__links {
-    display: none;
+  .nav__btn.btn-outline {
+    display: none; /* Sign up stays; Log in is also in the footer */
   }
 
   .hero {
-    padding: 3rem 0 3.5rem;
+    padding: 3.25rem 0 4rem;
+  }
+
+  .stats {
+    gap: 0 1.75rem;
+  }
+
+  .stat dd {
+    font-size: 1.75rem;
   }
 
   .section {
-    padding: 3.5rem 0;
+    padding: 3.75rem 0;
   }
 
   .features,
@@ -465,25 +831,23 @@ h2 {
   .audiences {
     grid-template-columns: minmax(0, 1fr);
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .hero__ticket {
-    transform: none;
-    transition: none;
+  .audience {
+    padding: 1.6rem;
   }
 }
 
-/* ---------- headings on fixed-colour backgrounds ----------
-   base.css gives every h1/h2/h3 the theme text colour (dark in light mode,
-   light in dark mode). These sections keep the same background in both
-   modes, so their headings need a fixed colour too. */
-.hero h1,
-.step--staff h3,
-.audience--dark h3 {
-  color: #fff;
-}
+@media (prefers-reduced-motion: reduce) {
+  .hero__ticket,
+  .hero__ticket:hover,
+  .feature:hover,
+  .event:hover {
+    transform: none;
+  }
 
-.cta h2 {
-  color: var(--navy);
+  .toast-card,
+  .arrow {
+    animation: none;
+    transition: none;
+  }
 }

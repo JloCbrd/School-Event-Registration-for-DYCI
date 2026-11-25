@@ -12,6 +12,7 @@
         @if (nextEvents().length > 0) {
           <a href="#events">Events</a>
         }
+        <a href="#faq">FAQ</a>
       </nav>
       <div class="nav__actions">
         <button
@@ -22,7 +23,8 @@
         >
           <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" [size]="18" />
         </button>
-        <a class="btn btn-primary btn-sm" routerLink="/sign-in">Sign in</a>
+        <a class="btn btn-outline nav__btn" routerLink="/sign-in">Log in</a>
+        <a class="btn btn-primary nav__btn" routerLink="/sign-in">Sign up</a>
       </div>
     </div>
   </header>
@@ -32,8 +34,11 @@
     <section class="hero">
       <div class="wrap hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow">Dr. Yanga's Colleges, Inc. · School events</p>
-          <h1>Register for school events in minutes, not with a paper list.</h1>
+          <p class="pill">
+            <span class="pill__dot" aria-hidden="true"></span>
+            Dr. Yanga's Colleges, Inc. · School events
+          </p>
+          <h1>Register for school events in minutes, <em>not with a paper list.</em></h1>
           <p class="hero__lead">
             Students sign up themselves or their whole group. Organizers confirm with one click. Everyone gets a QR
             ticket, and check-in at the door takes a single scan.
@@ -41,36 +46,46 @@
           <div class="hero__cta">
             <a class="btn btn-accent hero__btn" routerLink="/sign-in">
               Get started
-              <span aria-hidden="true">→</span>
+              <span class="arrow" aria-hidden="true">→</span>
             </a>
             <a class="btn btn-outline hero__btn" href="#how">See how it works</a>
           </div>
 
-          @if (loaded()) {
-            <dl class="stats" aria-label="Live numbers">
-              <div>
+          @if (status() !== 'error') {
+            <dl class="stats" aria-label="Live numbers" [attr.aria-busy]="status() === 'loading'">
+              <div class="stat">
                 <dt>Upcoming events</dt>
-                <dd>{{ stats().upcoming }}</dd>
+                <dd>{{ status() === 'ready' ? stats().upcoming : '–' }}</dd>
               </div>
-              <div>
+              <div class="stat">
                 <dt>Students registered</dt>
-                <dd>{{ stats().registered }}</dd>
+                <dd>{{ status() === 'ready' ? stats().registered : '–' }}</dd>
               </div>
-              <div>
+              <div class="stat">
                 <dt>Checked in</dt>
-                <dd>{{ stats().checkedIn }}</dd>
+                <dd>{{ status() === 'ready' ? stats().checkedIn : '–' }}</dd>
               </div>
             </dl>
           }
         </div>
 
-        <div class="hero__ticket" aria-label="Sample ticket pass">
-          <span class="hero__tag">Sample ticket</span>
-          <app-ticket-pass
-            [participant]="sampleParticipant"
-            [registration]="sampleRegistration"
-            [event]="sampleEvent"
-          />
+        <div class="hero__visual">
+          <div class="hero__ticket" aria-label="Sample ticket pass">
+            <span class="hero__tag">Sample ticket</span>
+            <app-ticket-pass
+              [participant]="sampleParticipant"
+              [registration]="sampleRegistration"
+              [event]="sampleEvent"
+            />
+          </div>
+          <!-- The moment the app is built for: a scan at the door. -->
+          <div class="toast-card" aria-hidden="true">
+            <span class="toast-card__icon"><app-icon name="check" [size]="18" /></span>
+            <span>
+              <strong>Checked in</strong>
+              <small>CP-0042 · Maria Manalo</small>
+            </span>
+          </div>
         </div>
       </div>
     </section>
@@ -78,8 +93,14 @@
     <!-- ================= Features ================= -->
     <section id="features" class="section">
       <div class="wrap">
-        <p class="eyebrow">What you get</p>
-        <h2>Everything an event desk needs, in one app</h2>
+        <header class="section__intro">
+          <p class="eyebrow">What you get</p>
+          <h2>Everything an event desk needs, in one app</h2>
+          <p class="section__lead">
+            Built for the way school events really run: classes signing up together, limited seats, and a long line at
+            the door.
+          </p>
+        </header>
         <div class="features">
           @for (feature of features; track feature.title) {
             <article class="feature">
@@ -95,8 +116,11 @@
     <!-- ================= How it works ================= -->
     <section id="how" class="section section--tinted">
       <div class="wrap">
-        <p class="eyebrow">How it works</p>
-        <h2>From sign-up to check-in in four steps</h2>
+        <header class="section__intro">
+          <p class="eyebrow">How it works</p>
+          <h2>From sign-up to check-in in four steps</h2>
+          <p class="section__lead">Students and organizers take turns. Nobody types a list by hand.</p>
+        </header>
         <ol class="steps">
           @for (step of steps; track step.title; let i = $index) {
             <li class="step" [class.step--staff]="step.who === 'Organizer'">
@@ -115,20 +139,32 @@
       <section id="events" class="section">
         <div class="wrap">
           <div class="section__head">
-            <div>
+            <header class="section__intro">
               <p class="eyebrow">Happening soon</p>
               <h2>Upcoming events</h2>
-            </div>
-            <a class="btn btn-outline" routerLink="/sign-in">Sign in to register</a>
+            </header>
+            <a class="btn btn-outline" routerLink="/sign-in">
+              Sign in to register
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
           </div>
           <div class="events">
             @for (item of nextEvents(); track item.event.id) {
               <article class="event">
-                <p class="event__when">{{ startsIn(item.event) }} · {{ item.event.category }}</p>
-                <h3>{{ item.event.title }}</h3>
+                <div class="event__top">
+                  <div class="event__date" aria-hidden="true">
+                    <span>{{ item.event.date | date: 'MMM' }}</span>
+                    <strong>{{ item.event.date | date: 'd' }}</strong>
+                  </div>
+                  <div>
+                    <p class="event__when">{{ startsIn(item.event) }} · {{ item.event.category }}</p>
+                    <h3>{{ item.event.title }}</h3>
+                  </div>
+                </div>
                 <p class="event__meta">
-                  <app-icon name="calendar" [size]="16" />
-                  {{ item.event.date | date: 'EEE, MMM d' }} · {{ item.event.date + 'T' + item.event.time | date: 'h:mm a' }}
+                  <app-icon name="clock" [size]="16" />
+                  {{ item.event.date | date: 'EEE, MMM d' }} ·
+                  {{ item.event.date + 'T' + item.event.time | date: 'h:mm a' }}
                 </p>
                 <p class="event__meta">
                   <app-icon name="pin" [size]="16" />
@@ -143,36 +179,61 @@
     }
 
     <!-- ================= Two audiences ================= -->
-    <section class="section">
+    <section class="section section--tinted">
       <div class="wrap audiences">
         <article class="audience">
           <span class="feature__icon"><app-icon name="ticket" [size]="22" /></span>
           <h3>For students</h3>
-          <ul>
-            <li>Register yourself or your class in one form</li>
-            <li>Follow your status in My tickets</li>
-            <li>Print or save your QR ticket as a PDF</li>
+          <ul class="checklist">
+            <li><app-icon name="check" [size]="16" />Register yourself or your class in one form</li>
+            <li><app-icon name="check" [size]="16" />Follow your status in My tickets</li>
+            <li><app-icon name="check" [size]="16" />Print or save your QR ticket as a PDF</li>
           </ul>
         </article>
         <article class="audience audience--dark">
           <span class="feature__icon"><app-icon name="clipboard" [size]="22" /></span>
           <h3>For organizers</h3>
-          <ul>
-            <li>Create events with their own slot limits</li>
-            <li>Confirm, edit, or cancel registrations</li>
-            <li>Scan QR tickets and track attendance</li>
+          <ul class="checklist">
+            <li><app-icon name="check" [size]="16" />Create events with their own slot limits</li>
+            <li><app-icon name="check" [size]="16" />Confirm, edit, or cancel registrations</li>
+            <li><app-icon name="check" [size]="16" />Scan QR tickets and track attendance</li>
           </ul>
         </article>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq" class="section">
+      <div class="wrap faq">
+        <header class="section__intro">
+          <p class="eyebrow">Questions</p>
+          <h2>Good to know</h2>
+          <p class="section__lead">Short answers to what students and staff ask first.</p>
+        </header>
+        <div class="faq__list">
+          @for (item of faqs; track item.q) {
+            <details class="faq__item">
+              <summary>
+                {{ item.q }}
+                <app-icon name="plus" [size]="18" />
+              </summary>
+              <p>{{ item.a }}</p>
+            </details>
+          }
+        </div>
       </div>
     </section>
 
     <!-- ================= Closing call to action ================= -->
     <section class="cta">
       <div class="wrap cta__inner">
-        <h2>Ready for your next school event?</h2>
+        <div>
+          <h2>Ready for your next school event?</h2>
+          <p class="cta__lead">Sign up as a student or open the organizer desk. It takes less than a minute.</p>
+        </div>
         <a class="btn btn-accent hero__btn" routerLink="/sign-in">
           Get started
-          <span aria-hidden="true">→</span>
+          <span class="arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </section>
@@ -180,8 +241,17 @@
 
   <footer class="footer">
     <div class="wrap footer__inner">
-      <p><strong>CampusPass</strong> · School Event Registration</p>
-      <p>Dr. Yanga's Colleges, Inc. · Bocaue, Bulacan · Since 1950 · {{ year }}</p>
+      <a class="brand brand--small" routerLink="/" aria-label="CampusPass home">
+        <img src="images/dyci-logo.png" alt="" width="28" height="28" />
+        <span class="brand__name">CampusPass</span>
+      </a>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a routerLink="/sign-in">Log in</a>
+      </nav>
+      <p class="footer__note">Dr. Yanga's Colleges, Inc. · Bocaue, Bulacan · Since 1950 · {{ year }}</p>
     </div>
   </footer>
 </div>

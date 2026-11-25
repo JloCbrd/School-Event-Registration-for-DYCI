@@ -41,7 +41,8 @@ export class LandingComponent implements OnInit {
   protected readonly year = new Date().getFullYear();
 
   // ---------- live data ----------
-  protected readonly loaded = signal(false);
+  /** 'error' hides the live parts; the rest of the page does not need the API. */
+  protected readonly status = signal<'loading' | 'ready' | 'error'>('loading');
   private readonly events = signal<CampusEvent[]>([]);
   private readonly registrations = signal<Registration[]>([]);
 
@@ -141,6 +142,25 @@ export class LandingComponent implements OnInit {
     { who: 'Organizer', title: 'Scan', text: 'Show the QR at the entrance. Checked in, done.' },
   ];
 
+  protected readonly faqs = [
+    {
+      q: 'Do I need a password?',
+      a: 'Not in this version. Students sign in with their name and email, and organizers choose the organizer role. A school deployment would use school accounts.',
+    },
+    {
+      q: 'Can I register my whole class at once?',
+      a: 'Yes. Choose Group, add up to 10 participants, and submit once. Every person still gets their own pass code.',
+    },
+    {
+      q: 'When do I get my QR ticket?',
+      a: 'As soon as an organizer confirms your registration. It appears in My tickets, and you can print it or save it as a PDF.',
+    },
+    {
+      q: 'What happens when an event is full?',
+      a: 'Each event has its own slot limit. When it runs out, the form will not accept more participants for that event.',
+    },
+  ];
+
   ngOnInit(): void {
     forkJoin({
       events: this.eventService.getAll(),
@@ -149,10 +169,10 @@ export class LandingComponent implements OnInit {
       next: ({ events, registrations }) => {
         this.events.set(events);
         this.registrations.set(registrations);
-        this.loaded.set(true);
+        this.status.set('ready');
       },
       // The landing page still works without the API; the live sections just stay hidden.
-      error: () => this.loaded.set(false),
+      error: () => this.status.set('error'),
     });
   }
 
