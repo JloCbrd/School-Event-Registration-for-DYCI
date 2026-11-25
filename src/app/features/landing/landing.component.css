@@ -254,9 +254,7 @@ h2 {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: start;
-  gap: 0 2.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* three equal columns */
   margin-top: 3rem;
   padding-top: 1.5rem;
   border-top: 1px solid rgb(255 255 255 / 14%);
@@ -265,9 +263,17 @@ h2 {
 .stat {
   display: flex;
   flex-direction: column-reverse; /* number on top, label under it */
+  align-items: center;
+  text-align: center;
+}
+
+/* Thin line between the numbers. */
+.stat + .stat {
+  border-left: 1px solid rgb(255 255 255 / 14%);
 }
 
 .stat dd {
+  margin: 0; /* browsers indent <dd> by 40px by default */
   font-family: var(--font-display);
   font-size: 2.25rem;
   font-weight: 700;
@@ -811,10 +817,6 @@ h2 {
 
   .hero {
     padding: 3.25rem 0 4rem;
-  }
-
-  .stats {
-    gap: 0 1.75rem;
   }
 
   .stat dd {
