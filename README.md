@@ -44,6 +44,7 @@ Use **Switch user** at the bottom of the sidebar to change roles.
 
 | Route | Who | What it does |
 | --- | --- | --- |
+| `/` | Everyone (signed out) | Landing page: what CampusPass does, live numbers, next events |
 | `/sign-in` | Everyone | Choose Student or Organizer |
 | `/my-tickets` | Student | My registrations and their status. QR tickets appear once confirmed. Cancel a pending registration |
 | `/events` | Both | Search and filter events. Organizers also create, edit, delete |

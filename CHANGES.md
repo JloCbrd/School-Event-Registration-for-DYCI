@@ -48,3 +48,10 @@ Changes were drafted with AI assistance (Claude) and must be tested and understo
 | Check-in beeps (Web Audio API) and a pop animation, with a sound toggle | `core/utils/feedback-sound.ts`, `features/check-in/` |
 | Pagination, 10 rows per page; filters reset to page 1 (`linkedSignal`) | `features/registrations/` |
 | Status dropdown shows the saved status after a refresh (`[selected]` on each option) | `registrations.component.html` |
+
+## Update 3: landing page
+
+| Feature | Files |
+| --- | --- |
+| Public landing page at `/` (hero with sample ticket, live numbers, features, how it works, next 3 events with slots per event, call to action). Signed-in users are sent to their home page instead. | `features/landing/`, `app.routes.ts` |
+| "Back to home" link on the sign-in page | `features/sign-in/` |

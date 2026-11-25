@@ -1,0 +1,162 @@
+import { DatePipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { forkJoin } from 'rxjs';
+
+import { CampusEvent } from '@core/models/event.model';
+import { Participant, Registration } from '@core/models/registration.model';
+import { EventService } from '@core/services/event.service';
+import { RegistrationService } from '@core/services/registration.service';
+import { ThemeService } from '@core/services/theme.service';
+import { isPast, slotsTaken, sortByStart, startsLabel } from '@core/utils/stats';
+import { CapacityBarComponent } from '@shared/components/capacity-bar/capacity-bar.component';
+import { IconComponent } from '@shared/components/icon/icon.component';
+import { IconName } from '@shared/components/icon/icon-paths';
+import { TicketPassComponent } from '@shared/components/ticket-pass/ticket-pass.component';
+
+interface Feature {
+  icon: IconName;
+  title: string;
+  text: string;
+}
+
+/**
+ * Public home page, shown before sign-in. It explains what CampusPass does and
+ * shows live numbers and the next events straight from the API, so visitors see
+ * the real system, not just a brochure. If the API is down, those parts hide
+ * and the rest of the page still works.
+ */
+@Component({
+  selector: 'app-landing',
+  imports: [DatePipe, RouterLink, CapacityBarComponent, IconComponent, TicketPassComponent],
+  templateUrl: './landing.component.html',
+  styleUrl: './landing.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class LandingComponent implements OnInit {
+  private readonly eventService = inject(EventService);
+  private readonly registrationService = inject(RegistrationService);
+  protected readonly theme = inject(ThemeService);
+
+  protected readonly year = new Date().getFullYear();
+
+  // ---------- live data ----------
+  protected readonly loaded = signal(false);
+  private readonly events = signal<CampusEvent[]>([]);
+  private readonly registrations = signal<Registration[]>([]);
+
+  private readonly active = computed(() =>
+    this.registrations().filter((r) => r.status !== 'Cancelled'),
+  );
+
+  protected readonly upcoming = computed(() =>
+    sortByStart(this.events().filter((event) => !isPast(event))),
+  );
+
+  protected readonly stats = computed(() => {
+    const people = this.active().flatMap((r) => r.participants);
+    return {
+      upcoming: this.upcoming().length,
+      registered: people.length,
+      checkedIn: people.filter((p) => p.checkedInAt).length,
+    };
+  });
+
+  /** The next three events, each with its own slot count (never added together). */
+  protected readonly nextEvents = computed(() =>
+    this.upcoming()
+      .slice(0, 3)
+      .map((event) => ({ event, taken: slotsTaken(event.id, this.registrations()) })),
+  );
+
+  // ---------- sample ticket for the hero ----------
+  protected readonly sampleEvent: CampusEvent = {
+    id: 0,
+    title: 'Tech Talk: Building Web Apps with Angular',
+    category: 'Tech',
+    date: '2026-12-04',
+    time: '09:00',
+    venue: 'Computer Laboratory 2',
+    capacity: 40,
+    description: '',
+  };
+
+  protected readonly sampleParticipant: Participant = {
+    passCode: 'CP-0042',
+    fullName: 'Maria Manalo',
+    email: 'maria.manalo@example.com',
+    yearLevel: '3rd Year',
+    course: 'BSIT',
+    checkedInAt: null,
+  };
+
+  protected readonly sampleRegistration: Registration = {
+    id: 0,
+    eventId: 0,
+    groupName: 'BSIT 3A',
+    type: 'group',
+    status: 'Confirmed',
+    createdAt: '2026-11-20T08:00:00.000Z',
+    participants: [this.sampleParticipant],
+  };
+
+  // ---------- copy ----------
+  protected readonly features: readonly Feature[] = [
+    {
+      icon: 'users',
+      title: 'Register a whole group',
+      text: 'One form for 1 to 10 people. Duplicate emails and full events are caught before you submit.',
+    },
+    {
+      icon: 'ticket',
+      title: 'QR ticket for everyone',
+      text: 'Each participant gets a pass code and a QR ticket once an organizer confirms the registration.',
+    },
+    {
+      icon: 'scan',
+      title: 'Scan to check in',
+      text: 'Organizers scan the QR with a laptop camera. Two beeps and the student is in.',
+    },
+    {
+      icon: 'calendar',
+      title: 'Real slot limits',
+      text: 'Every event keeps its own count, so an event can never take more people than the venue holds.',
+    },
+    {
+      icon: 'clipboard',
+      title: 'Confirm in bulk',
+      text: 'Tick the pending registrations and confirm them in one click. Export the list to CSV anytime.',
+    },
+    {
+      icon: 'dashboard',
+      title: 'See it at a glance',
+      text: 'The dashboard shows full events, slots left per event, and who already checked in.',
+    },
+  ];
+
+  protected readonly steps = [
+    { who: 'Student', title: 'Register', text: 'Sign in with your email and register yourself or your group.' },
+    { who: 'Organizer', title: 'Confirm', text: 'Staff review the list and confirm the registration.' },
+    { who: 'Student', title: 'Get your QR', text: 'Your ticket and pass code appear in My tickets.' },
+    { who: 'Organizer', title: 'Scan', text: 'Show the QR at the entrance. Checked in, done.' },
+  ];
+
+  ngOnInit(): void {
+    forkJoin({
+      events: this.eventService.getAll(),
+      registrations: this.registrationService.getAll(),
+    }).subscribe({
+      next: ({ events, registrations }) => {
+        this.events.set(events);
+        this.registrations.set(registrations);
+        this.loaded.set(true);
+      },
+      // The landing page still works without the API; the live sections just stay hidden.
+      error: () => this.loaded.set(false),
+    });
+  }
+
+  protected startsIn(event: CampusEvent): string {
+    return startsLabel(event);
+  }
+}

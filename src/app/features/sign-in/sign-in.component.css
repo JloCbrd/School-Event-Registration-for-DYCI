@@ -17,6 +17,18 @@
   box-shadow: var(--shadow-md);
 }
 
+.back {
+  width: fit-content;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--text);
+}
+
 .brand {
   display: flex;
   align-items: center;

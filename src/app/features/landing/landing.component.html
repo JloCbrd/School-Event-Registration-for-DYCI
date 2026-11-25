@@ -1,0 +1,187 @@
+<div class="landing">
+  <!-- ================= Top bar ================= -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" routerLink="/" aria-label="CampusPass home">
+        <img src="images/dyci-logo.png" alt="" width="40" height="40" />
+        <span class="brand__name">CampusPass</span>
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        @if (nextEvents().length > 0) {
+          <a href="#events">Events</a>
+        }
+      </nav>
+      <div class="nav__actions">
+        <button
+          type="button"
+          class="icon-btn"
+          [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+          (click)="theme.toggle()"
+        >
+          <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" [size]="18" />
+        </button>
+        <a class="btn btn-primary btn-sm" routerLink="/sign-in">Sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="landing__body">
+    <!-- ================= Hero ================= -->
+    <section class="hero">
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">Dr. Yanga's Colleges, Inc. · School events</p>
+          <h1>Register for school events in minutes, not with a paper list.</h1>
+          <p class="hero__lead">
+            Students sign up themselves or their whole group. Organizers confirm with one click. Everyone gets a QR
+            ticket, and check-in at the door takes a single scan.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn-accent hero__btn" routerLink="/sign-in">
+              Get started
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-outline hero__btn" href="#how">See how it works</a>
+          </div>
+
+          @if (loaded()) {
+            <dl class="stats" aria-label="Live numbers">
+              <div>
+                <dt>Upcoming events</dt>
+                <dd>{{ stats().upcoming }}</dd>
+              </div>
+              <div>
+                <dt>Students registered</dt>
+                <dd>{{ stats().registered }}</dd>
+              </div>
+              <div>
+                <dt>Checked in</dt>
+                <dd>{{ stats().checkedIn }}</dd>
+              </div>
+            </dl>
+          }
+        </div>
+
+        <div class="hero__ticket" aria-label="Sample ticket pass">
+          <span class="hero__tag">Sample ticket</span>
+          <app-ticket-pass
+            [participant]="sampleParticipant"
+            [registration]="sampleRegistration"
+            [event]="sampleEvent"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Features ================= -->
+    <section id="features" class="section">
+      <div class="wrap">
+        <p class="eyebrow">What you get</p>
+        <h2>Everything an event desk needs, in one app</h2>
+        <div class="features">
+          @for (feature of features; track feature.title) {
+            <article class="feature">
+              <span class="feature__icon"><app-icon [name]="feature.icon" [size]="22" /></span>
+              <h3>{{ feature.title }}</h3>
+              <p>{{ feature.text }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= How it works ================= -->
+    <section id="how" class="section section--tinted">
+      <div class="wrap">
+        <p class="eyebrow">How it works</p>
+        <h2>From sign-up to check-in in four steps</h2>
+        <ol class="steps">
+          @for (step of steps; track step.title; let i = $index) {
+            <li class="step" [class.step--staff]="step.who === 'Organizer'">
+              <span class="step__num">{{ i + 1 }}</span>
+              <p class="step__who">{{ step.who }}</p>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.text }}</p>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= Live events ================= -->
+    @if (nextEvents().length > 0) {
+      <section id="events" class="section">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="eyebrow">Happening soon</p>
+              <h2>Upcoming events</h2>
+            </div>
+            <a class="btn btn-outline" routerLink="/sign-in">Sign in to register</a>
+          </div>
+          <div class="events">
+            @for (item of nextEvents(); track item.event.id) {
+              <article class="event">
+                <p class="event__when">{{ startsIn(item.event) }} · {{ item.event.category }}</p>
+                <h3>{{ item.event.title }}</h3>
+                <p class="event__meta">
+                  <app-icon name="calendar" [size]="16" />
+                  {{ item.event.date | date: 'EEE, MMM d' }} · {{ item.event.date + 'T' + item.event.time | date: 'h:mm a' }}
+                </p>
+                <p class="event__meta">
+                  <app-icon name="pin" [size]="16" />
+                  {{ item.event.venue }}
+                </p>
+                <app-capacity-bar [taken]="item.taken" [capacity]="item.event.capacity" />
+              </article>
+            }
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- ================= Two audiences ================= -->
+    <section class="section">
+      <div class="wrap audiences">
+        <article class="audience">
+          <span class="feature__icon"><app-icon name="ticket" [size]="22" /></span>
+          <h3>For students</h3>
+          <ul>
+            <li>Register yourself or your class in one form</li>
+            <li>Follow your status in My tickets</li>
+            <li>Print or save your QR ticket as a PDF</li>
+          </ul>
+        </article>
+        <article class="audience audience--dark">
+          <span class="feature__icon"><app-icon name="clipboard" [size]="22" /></span>
+          <h3>For organizers</h3>
+          <ul>
+            <li>Create events with their own slot limits</li>
+            <li>Confirm, edit, or cancel registrations</li>
+            <li>Scan QR tickets and track attendance</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= Closing call to action ================= -->
+    <section class="cta">
+      <div class="wrap cta__inner">
+        <h2>Ready for your next school event?</h2>
+        <a class="btn btn-accent hero__btn" routerLink="/sign-in">
+          Get started
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p><strong>CampusPass</strong> · School Event Registration</p>
+      <p>Dr. Yanga's Colleges, Inc. · Bocaue, Bulacan · Since 1950 · {{ year }}</p>
+    </div>
+  </footer>
+</div>

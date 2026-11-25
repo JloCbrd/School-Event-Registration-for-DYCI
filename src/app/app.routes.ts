@@ -1,15 +1,20 @@
-import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
 
 import { roleGuard, signedOutGuard } from './core/guards/role.guard';
-import { AuthService } from './core/services/auth.service';
 
 /**
  * Every page is lazy-loaded, so its code is only downloaded when the user opens it.
  * roleGuard decides who may open a page: organizers, students, or both.
  */
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: () => inject(AuthService).homePath() },
+  // Public landing page. Signed-in users skip it and go straight to their home page.
+  {
+    path: '',
+    pathMatch: 'full',
+    title: 'CampusPass | School Event Registration',
+    canActivate: [signedOutGuard],
+    loadComponent: () => import('./features/landing/landing.component').then((m) => m.LandingComponent),
+  },
   {
     path: 'sign-in',
     title: 'Sign in | CampusPass',
