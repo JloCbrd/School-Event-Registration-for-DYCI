@@ -1630,25 +1630,6 @@
           "checkedInAt": null
         }
       ]
-    },
-    {
-      "eventId": 1,
-      "groupName": "Jhon Lorence Cabrido",
-      "type": "individual",
-      "status": "Confirmed",
-      "createdAt": "2026-11-25T01:47:13.932Z",
-      "createdBy": "jlorencecabrido@gmail.com",
-      "participants": [
-        {
-          "fullName": "Jhon Lorence Cabrido",
-          "email": "jlorencecabrido@gmail.com",
-          "yearLevel": "3rd Year",
-          "course": "",
-          "passCode": "CP-0164",
-          "checkedInAt": null
-        }
-      ],
-      "id": 26
     }
   ]
 }
